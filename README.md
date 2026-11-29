@@ -13,10 +13,11 @@ Exemple: YTSrv 8080
 
 Une connexion Internet est nécessaire pour récupérer les vidéos YouTube. FFMPEG sera utilisé pour les convertir dans l'un des formats suivants, lisibles sous certaines configurations, selon le contexte, au choix:
  * AVI (Codec vidéo MPEG-4 et audio MP3), un format assez transversal parmi les Windows anciens et nouveaux.
- * AVI (Codec vidéo MSVideo1 et audio PCM) pour les systèmes comme Windows 3.11 / NT 4.0 / 95. Dans l'absolu, il est compatible avec tous les Windows. Format assez fiable, et plutôt léger.
- * AVI (Codec vidéo Cinepak et audio PCM) qui est un codec extrêmement lent à encoder, mais plutôt léger à lire et en taille de fichiers.
+ * AVI (Codec vidéo MSVideo1 et audio PCM) pour les systèmes comme Windows 3.11 / NT 4.0 / 95. Dans l'absolu, il est compatible avec tous les Windows. Format assez fiable, et plutôt léger. Force le 4/3.
+ * Un second codec MSVideo1, mais avec le 16/9 forcé. Utilisez-le si votre lecteur prend en charge ce codec en 16/9.
+ * AVI (Codec vidéo Cinepak et audio PCM) qui est un codec extrêmement lent à encoder, mais plutôt léger à lire et en taille de fichiers. Le mode 16/9 n'est pas disponible en ce mode pour garantir une compatibilité étendue.
  * AVI (Codec vidéo Xvid et audio MP3), qui est un codec phare des années 2000. Il supporte jusqu'à du 1080p, est assez léger, et est compatible avec des systèmes assez anciens comme Windows XP.
- * AVI (YUV, PCM) est très très lourd, et peut ne pas être lu sous tous les lecteurs. Uniquement implémenté à titre expérimental. NE PAS TENTER DE LIRE DES VIDEOS DE PLUS DE QUELQUES MINUTES.
+ * AVI (YUV, PCM) est très très lourd, et peut ne pas être lu sous tous les lecteurs. Uniquement implémenté à titre expérimental. NE PAS TENTER DE LIRE DES VIDEOS DE PLUS DE QUELQUES MINUTES. Le 16/9 est désactivé sur ce codec.
  * AVI (Codec vidéo MJPEG, audio PCM) est universel et très facile à encoder/décoder, mais peut produire des vidéos assez lourdes.
  * MP4 (Codec vidéo H.264, audio AAC), pour les navigateurs déjà compatibles HTML5 mais incompatibles avec le YouTube moderne. Format très répandu, mais ne fonctionnera probablement pas sous d'anciens systèmes.
  * MP4 Legacy (Codec vidéo H.264, audio AAC), le même mais encore plus compatible avec les anciens systèmes, y compris Android dans ses premières versions.
@@ -70,14 +71,14 @@ La conversion puis l'envoi de la vidéo vers le client peuvent prendre du temps,
 Néanmoins, j'ai pu regarder des vidéos YouTube depuis un système Windows NT 4.0, avec Windows Media Player 6.4 d'installé, sur Internet Explorer 6.0.
 Windows Media Player 6.0 et moins ne prennent pas en charge les liens vers les URL, et Internet Explorer 2.0 et moins ne prennent pas en charge l'intégration d'objets multimédia au sein des pages Web.
 
-On peut aussi changer l'apparence du site avec un système de thèmes (Classic, Cosmic Tube, Modern, Dark Mode, Rose, Aqua, Mint et Monochrome).
+On peut aussi changer l'apparence du site avec un système de thèmes (Classic, Cosmic Tube, Modern, Dark Mode, Rose, Aqua, Sunshine, Mint et Monochrome).
 La taille automatique du lecteur est disponible, elle fait usage du Javascript, mais peut ne pas fonctionner de façon certaine sous de très anciennes versions d'IE.
 Je conseille donc de laisser la taille du lecteur en 640x480 pour la plupart des cas.
 Trois nouvelles tailles de lecteurs intégrés dans les pages Web ont été ajoutées dans la Bêta 7.0: 800x600, 1024x768, et 1600x1200.
 
 En pratique, la configuration minimale conseillée pour la lecture dans le navigateur est la suivante:
 * Ecran VGA en 800x600 en 16-bits de couleurs
-* Microsoft Windows 95
+* Microsoft Windows 3.11, Microsoft Windows 95
 * Microsoft Internet Explorer 3.0
 * Windows Media Player 6.4 ou ActiveMovie
 * Flash Player 7
@@ -87,7 +88,7 @@ En pratique, la configuration minimale conseillée pour la lecture dans le navig
 * Processeur Intel Pentium I ou équivalents
 
 Il est possible de naviguer sur le site avec Internet Explorer 1.0 et 2.0 mais l'intégration OLE n'est pas disponible, donc le lecteur n'apparaîtra à priori pas dans la page Web.
-J'ai déjà eu des feedbacks sur le fait que Flash Player 7 fonctionne, et qu'on peut lire aussi des vidéos de façon intégrée sous Windows 3.11, mais il s'agit de cas exceptionnels peu documentés.
+J'ai déjà eu des feedbacks sur le fait que Flash Player 7 fonctionne, et qu'on peut lire aussi des vidéos de façon intégrée sous Windows 3.11, via Real Player.
 Pareil pour le projet Arachne, il semble que son usage est possible, et que la lecture soit disponible sur un lecteur MS-DOS externe, mais je n'ai eu qu'un seul feedback là-dessus.
 Lire sous de vieilles versions de MacOS est faisable. Pareil sous BeOS, OS/2 Warp, et Linux. Cela est faisable également, selon des témoignages et mes propres expériences.
 
@@ -100,6 +101,8 @@ La version 6.0 ajoute la navigation sur les chaînes, l'affichage des commentair
 La version 8.0 apporte des corrections majeures, une mise à jour de l'interface serveur et client, et la prise en charge partielle des émojis.
 
 La version 9.0 apporte les volets droits pour les listes de lecture, implémente les Shorts (avec un volet droit aussi, naviguer sur /short est désormais possible) et quelques boutons de navigation, ainsi que des corrections de bugs et d'affichage. Il y a aussi la section "lives" qui a été ajoutée. Dans le code, certaines fonctions ont été factorisées pour être plus optimisées. Dans les paramètres, on peut choisir la taille du lecteur vertical. En revanche, un codec ne peut pas être utilisé pour lire des vidéos verticales (Le MPEG-1 dit "100% compatible", le MPEG-1 alternatif peut cependant marcher avec). Pour les très anciennes configurations, l'usage de MPEG-1 (dans sa version "récente"), Cinepak, MSVideo1 ou de RM sont conseillés, à condition d'installer les codecs et logiciels nécessaires (comme Real Player 5.0 sous Windows 3.11).
+
+Après moult révisions, la finale 1.0 est sortie le 29 novembre 2026. Elle corrige quelques derniers bugs rencontrés lors d'usages normaux, ou sous certaines configurations un peu désuètes, qui rendaient certaines fonctionnalités inutilisables, comme sous Internet Explorer 3.0 sous Windows 3.11. Cette version corrige des défauts d'affichage dûs à des erreurs dans le code HTML, remplace /getpic.cgi par un système de miniatures (stockées sur /i/XXXXXXXX.JPG) qui permet de distribuer des miniatures de façon statique, sans communiquer des tonnes de paramètres au CGI. D'autres bugs de fonctionnement (erreur dans le codec RM, problème d'échantillonnage audio, variables globales pouvant entrer en collision entre les clients, erreurs off by one dans le comptage des vidéos, et des variables pouvant créer des dépassements de capacité). Le codec MSVideo1 est le seul "vieux" codec à intégrer désormais le 16/9, mais il faut l'activer manuellement dans les paramètres. La navigation dans les shorts a été révisée aussi.
 
 Une page de débug est disponible en naviguant sur http://serveur/debug.cgi.
 
