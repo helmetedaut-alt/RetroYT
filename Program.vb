@@ -12,7 +12,7 @@ Imports System.Text.RegularExpressions
 
 Module Program
 
-    'Projet RetroYT 1.0 Finale codé par Monokeros en 2026
+    'Projet RetroYT 1.0 R3 Finale codé par Monokeros en 2026
     'Tous droits réservés. Licence freeware/open source.
 
     Public port As Integer = 80 'Port à écouter pour créer le serveur
@@ -754,9 +754,9 @@ Module Program
         total_page &= "   <TD VALIGN=CENTER HEIGHT=80><A HREF=""/feed""><IMG SRC=""" & used_logo & """ BORDER=0 ALT=""Logo RetroYT"" HEIGHT=44 /></A></TD>" & vbCrLf
 
         If wanted_skin = "modern" Then
-            total_page &= "   <TD VALIGN=CENTER HEIGHT=80><INPUT NAME=""q"" VALUE=""" & k & """ STYLE=""width: 300px;"" WIDTH=300 SIZE=54 MAXLENGTH=256 /></TD>" & vbCrLf
+            total_page &= "   <TD VALIGN=CENTER HEIGHT=80><INPUT NAME=""q"" VALUE=""" & k & """ STYLE=""width: 300px;"" WIDTH=300 SIZE=54 MAXLENGTH=64 /></TD>" & vbCrLf
         Else
-            total_page &= "   <TD VALIGN=CENTER HEIGHT=80><INPUT NAME=""q"" VALUE=""" & k & """ STYLE=""width: 310px;"" WIDTH=320 SIZE=56 MAXLENGTH=256 /></TD>" & vbCrLf
+            total_page &= "   <TD VALIGN=CENTER HEIGHT=80><INPUT NAME=""q"" VALUE=""" & k & """ STYLE=""width: 310px;"" WIDTH=320 SIZE=56 MAXLENGTH=64 /></TD>" & vbCrLf
         End If
 
         If lucky Then
@@ -1205,11 +1205,64 @@ Module Program
         h = h.Replace("Ю", "YU")
         h = h.Replace("Я", "YA")
 
+        ' Alphabet grec minuscule
+        h = h.Replace("α", "a")
+        h = h.Replace("β", "v")
+        h = h.Replace("γ", "g")
+        h = h.Replace("δ", "d")
+        h = h.Replace("ε", "e")
+        h = h.Replace("ζ", "z")
+        h = h.Replace("η", "i")
+        h = h.Replace("θ", "th")
+        h = h.Replace("ι", "i")
+        h = h.Replace("κ", "k")
+        h = h.Replace("λ", "l")
+        h = h.Replace("μ", "m")
+        h = h.Replace("ν", "n")
+        h = h.Replace("ξ", "x")
+        h = h.Replace("ο", "o")
+        h = h.Replace("π", "p")
+        h = h.Replace("ρ", "r")
+        h = h.Replace("σ", "s")
+        h = h.Replace("ς", "s")
+        h = h.Replace("τ", "t")
+        h = h.Replace("υ", "y")
+        h = h.Replace("φ", "f")
+        h = h.Replace("χ", "ch")
+        h = h.Replace("ψ", "ps")
+        h = h.Replace("ω", "o")
+
+        ' Alphabet grec majuscule
+        h = h.Replace("Α", "A")
+        h = h.Replace("Β", "V")
+        h = h.Replace("Γ", "G")
+        h = h.Replace("Δ", "D")
+        h = h.Replace("Ε", "E")
+        h = h.Replace("Ζ", "Z")
+        h = h.Replace("Η", "I")
+        h = h.Replace("Θ", "TH")
+        h = h.Replace("Ι", "I")
+        h = h.Replace("Κ", "K")
+        h = h.Replace("Λ", "L")
+        h = h.Replace("Μ", "M")
+        h = h.Replace("Ν", "N")
+        h = h.Replace("Ξ", "X")
+        h = h.Replace("Ο", "O")
+        h = h.Replace("Π", "P")
+        h = h.Replace("Ρ", "R")
+        h = h.Replace("Σ", "S")
+        h = h.Replace("Τ", "T")
+        h = h.Replace("Υ", "Y")
+        h = h.Replace("Φ", "F")
+        h = h.Replace("Χ", "CH")
+        h = h.Replace("Ψ", "PS")
+        h = h.Replace("Ω", "O")
+
         'Les caractères inutiles ou qui peuvent menacer la sécurité du visualisateur.
+        h = h.Replace("&", "&amp;")
         h = h.Replace("<", "&lt;")
         h = h.Replace(">", "&gt;")
         h = h.Replace("""", "&quot;")
-        h = h.Replace("&", "&amp;")
 
         Return h
     End Function
@@ -1246,10 +1299,10 @@ Module Program
 
             If number_of_dls + number_of_vids > 0 Then
                 Console.ForegroundColor = ConsoleColor.Red
-                Console.WriteLine("Une tâche est en cours d'exécution. Veuillez ne pas fermer la fenêtre.")
+                Console.WriteLine("Une tâche se déroule en arrière-plan. Veuillez ne pas fermer la fenêtre.")
             Else
                 Console.ForegroundColor = ConsoleColor.White
-                Console.WriteLine("Serveur en cours d'exécution. Appuyez sur CTRL+C pour quitter.")
+                Console.WriteLine("Serveur en cours d'exécution. Appuyez sur CTRL+C pour quitter.                         ")
             End If
 
             Console.CursorTop -= 1
@@ -2252,7 +2305,7 @@ Module Program
 
             If used_codec = "avi_yuv" Or used_codec = "avi_mjpeg" Or used_codec = "mov_mjpeg" Then
                 If num_used_resolution > 240 Then
-                    num_used_resolution = 240 'Ne pas activer la HD ou SD sur AVI YUV/MJPEG et le MOV MJPEG, pour éviter de produire des fichiers énormes, qui exigeraient beaucoup de ressources.
+                    num_used_resolution = 240 'Ne pas activer la HD ou SD sur AVI RGB24/MJPEG et le MOV MJPEG, pour éviter de produire des fichiers énormes, qui exigeraient beaucoup de ressources.
                 End If
                 If num_frame_rate >= 30 Then num_frame_rate = 25
             End If
@@ -2461,7 +2514,7 @@ Module Program
                                     End If
 
                                     If has_err Then
-                                        Dim ise_data As Byte() = GetHTTPBytes(500, "<TITLE>RetroYT - Erreur</TITLE><H1>Erreur 500 - Erreur interne du serveur</H1>" & vbCrLf & "<P>Le traitement de la vidéo demandée n'a pas pu être effectué (Identifiant connu: <I>" & last_view & "</I>).<BR><BR>" & vbCrLf & "Cliquez <A HREF=""/feed"">ici</A> pour revenir à la page d'index.</P>" & vbCrLf)
+                                        Dim ise_data As Byte() = GetHTTPBytes(500, "<TITLE>RetroYT - Erreur</TITLE><H1>Erreur 500 - Erreur interne du serveur</H1>" & vbCrLf & "<P>Le traitement de la vidéo demandée n'a pas pu être effectué (Identifiant connu: <I>" & EscapeHtml(last_view) & "</I>).<BR><BR>" & vbCrLf & "Cliquez <A HREF=""/feed"">ici</A> pour revenir à la page d'index.</P>" & vbCrLf)
 
                                         Try
                                             stream.Write(ise_data, 0, ise_data.Length)
@@ -2488,7 +2541,8 @@ Module Program
                             Next
 
                             If Not IO.File.Exists(destfile) Then
-                                Dim ise_data As Byte() = GetHTTPBytes(500, "<TITLE>RetroYT - Erreur</TITLE><H1>Erreur 500 - Erreur interne du serveur</H1>" & vbCrLf & "<P>La vidéo demandée n'a pas pu être téléchargée (Identifiant connu: <I>" & last_view & "</I>).<BR><BR>" & vbCrLf & "Cliquez <A HREF=""/feed"">ici</A> pour revenir à la page d'index.</P>" & vbCrLf)
+                                Dim ise_data As Byte() = GetHTTPBytes(500, "<TITLE>RetroYT - Erreur</TITLE><H1>Erreur 500 - Erreur interne du serveur</H1>" & vbCrLf & "<P>La vidéo demandée n'a pas pu être téléchargée (Identifiant connu: <I>" & EscapeHtml(last_view) & "</I>).<BR><BR>" & vbCrLf & "Cliquez <A HREF=""/feed"">ici</A> pour revenir à la page d'index.</P>" & vbCrLf)
+                                WriteLog("La vidéo " & last_view & " n'a pas été téléchargée.", ConsoleColor.Red, client)
 
                                 Try
                                     stream.Write(ise_data, 0, ise_data.Length)
@@ -2504,7 +2558,7 @@ Module Program
                         WriteLog("Vidéo déjà présente dans le cache source ! Traitement en cours de la vidéo...")
                     End If
 
-                    'Trouver le fichier généré depuis le nom
+                    'Trouver le fichier généré depuis le nom (en raison du cache agnostique)
                     For Each source_f As String In IO.Directory.GetFiles(CurDir() & "\srccache")
                         If source_f.Contains(GetMD5(last_view)) Then
                             destfile = source_f
@@ -2512,6 +2566,7 @@ Module Program
                         End If
                     Next
 
+                    'Le fichier à convertir depuis le cache
                     If Not IO.File.Exists(output_path) Then
                         If number_of_vids >= 10 Then
                             Dim ise_data As Byte() = GetHTTPBytes(429, "<TITLE>RetroYT - Erreur</TITLE><H1>Erreur 429 - Trop de requêtes en cours</H1>" & vbCrLf & "<P>Il y a déjà 10 vidéos en cours de traitement. Veuillez réessayer plus tard.<BR><BR>" & vbCrLf & "Cliquez <A HREF=""/feed"">ici</A> pour revenir à la page d'index.</P>" & vbCrLf)
@@ -2528,6 +2583,7 @@ Module Program
 
                         Dim op_conv_video As OutputResponse = Nothing
                         Dim lock_file_output As String = CurDir() & "\prclocks\output_" & GetMD5(output_path) & ".lock"
+                        Dim num_used_bitrate As Integer = 400
                         number_of_vids += 1
 
                         If IO.File.Exists(lock_file_output) Then
@@ -2551,38 +2607,55 @@ Module Program
                                 num_used_resolution = 240
                                 WriteLog("Conversion du fichier vidéo vers le format MPEG (Configuration 100% compatible)...")
                                 WriteLog("Résolution 240p @ " & num_frame_rate.ToString & " utilisée.")
-                                op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=352:240 -r 30000/1001 -c:v mpeg1video -b:v 1150k -maxrate 1150k -minrate 1150k -bufsize 327680 -c:a mp2 -b:a 96k -ar 44100 -ac 2 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
+                                op_conv_video = LaunchProcess("-f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 -i """ & destfile & """ -map 1:v:0 -map 1:a:0? -map 0:a:0 -shortest -vf ""scale=352:240:force_original_aspect_ratio=decrease,pad=352:240:(ow-iw)/2:(oh-ih)/2,format=yuv420p"" -r 30000/1001 -g 18 -c:v mpeg1video -b:v 1150k -maxrate 1150k -minrate 1150k -bufsize 327680 -muxrate 1411200 -c:a mp2 -b:a 128k -ar 44100 -ac 2 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                             Case "recent_mpeg1"
                                 'Codec vidéo MPEG-1, audio MP2
                                 WriteLog("Conversion du fichier vidéo vers le format MPEG (Codec vidéo MPEG-1, codec audio MP2)...")
                                 WriteLog("Résolution " & num_used_resolution.ToString & "p @ " & num_frame_rate.ToString & " utilisée.")
-                                op_conv_video = LaunchProcess("-i """ & destfile & """ -c:v mpeg1video -vf scale=-2:" & num_used_resolution.ToString & " -bufsize 442k -maxrate 50000k -q:v 7 -c:a mp2 -b:a 192k """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
+                                op_conv_video = LaunchProcess("-i """ & destfile & """ -c:v mpeg1video -vf scale=-2:" & num_used_resolution.ToString & " -b:v 1500k -maxrate 1500k -minrate 1500k -bufsize 327680 -c:a mp2 -b:a 192k -ar 44100 -ac 2 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                             Case "avi_mpeg4"
                                 WriteLog("Conversion du fichier vidéo vers le format AVI (Codec vidéo MPEG-4, codec audio MP3)...")
                                 WriteLog("Résolution " & num_used_resolution.ToString & "p @ " & num_frame_rate.ToString & " utilisée.")
                                 'Format AVI encodé avec MPEG-4 (codec vidéo assez fonctionnel et compatible avec les systèmes Windows), et MP3.
-                                op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=-2:" & num_used_resolution.ToString & " -r " & num_frame_rate.ToString & " -c:v msmpeg4v2 -b:v 500k -c:a mp3 -b:a 128k """ & output_path & """ -ar 44100", "ffmpeg.exe", lock_file_output, last_view)
+                                op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=-2:" & num_used_resolution.ToString & " -r " & num_frame_rate.ToString & " -c:v msmpeg4v2 -b:v 500k -c:a libmp3lame -b:a 128k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                             Case "avi_yuv"
-                                'Format AVI YUV (sans codec) avec PCM
-                                WriteLog("Conversion du fichier vidéo vers le format AVI (Vidéo YUV sans codec, codec audio PCM)...")
+                                'Format AVI RGB (sans codec) avec PCM
+                                WriteLog("Conversion du fichier vidéo vers le format AVI (Vidéo RGB24 sans codec, codec audio PCM)...")
 
                                 If vt = RequestVideoType.ShortVideo Then
                                     WriteLog("Résolution 256p @ " & num_frame_rate.ToString & " utilisée.")
-                                    op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=144:256 -r " & num_frame_rate.ToString & " -c:v rawvideo -pix_fmt yuyv422 -vtag YUY2 -c:a pcm_s16le -ar 44100 -ac 1 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
+                                    op_conv_video = LaunchProcess("-i """ & destfile & """ -vf ""scale=144:256:force_original_aspect_ratio=decrease,pad=144:256:(ow-iw)/2:(oh-ih)/2"" -r " & num_frame_rate.ToString & " -t 10800 -fs 2000M -c:v rawvideo -pix_fmt bgr24 -c:a pcm_s16le -ar 44100 -ac 1 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                                 Else
-                                    WriteLog("Résolution " & num_used_resolution.ToString & "p @ " & num_frame_rate.ToString & " utilisée.")
-                                    op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=-2:" & num_used_resolution.ToString & " -r " & num_frame_rate.ToString & " -c:v rawvideo -pix_fmt yuyv422 -vtag YUY2 -c:a pcm_s16le -ar 44100 -ac 1 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
+                                    WriteLog("Résolution 240p @ " & num_frame_rate.ToString & " utilisée.")
+                                    op_conv_video = LaunchProcess("-i """ & destfile & """ -vf ""scale=320:240:force_original_aspect_ratio=decrease,pad=320:240:(ow-iw)/2:(oh-ih)/2"" -r " & num_frame_rate.ToString & " -t 10800 -fs 2000M -c:v rawvideo -pix_fmt bgr24 -c:a pcm_s16le -ar 44100 -ac 1 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                                 End If
                             Case "wmv2"
                                 WriteLog("Conversion du fichier vidéo vers le format WMV [Nouveau] (Codec vidéo WMV2, codec audio WMAv2)...")
                                 WriteLog("Résolution " & num_used_resolution.ToString & "p @ " & num_frame_rate.ToString & " utilisée.")
                                 'Format WMV, très utilisé sous Windows, depuis Windows 98. Codec WMV2 et WMAv2
-                                op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=-2:" & num_used_resolution.ToString & " -r " & num_frame_rate.ToString & " -c:v wmv2 -b:v 800k -c:a wmav2 -b:a 128k """ & output_path & """ -ar 44100", "ffmpeg.exe", lock_file_output, last_view)
+
+                                Select Case num_used_resolution
+                                    Case Is <= 144 : num_used_bitrate = 120
+                                    Case Is <= 240 : num_used_bitrate = 250
+                                    Case Is <= 360 : num_used_bitrate = 400
+                                    Case Is <= 480 : num_used_bitrate = 600
+                                    Case Else : num_used_bitrate = 1400
+                                End Select
+
+                                op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=-2:" & num_used_resolution.ToString & " -r " & num_frame_rate.ToString & " -c:v wmv2 -b:v " & num_used_bitrate.ToString & "k -c:a wmav2 -b:a 128k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                             Case "wmv1"
                                 'Format WMV ancien, codec WMV2, audio WMAv1.
                                 WriteLog("Conversion du fichier vidéo vers le format WMV [Ancien] (Codec vidéo WMV1, codec audio WMAv1)...")
                                 WriteLog("Résolution " & num_used_resolution.ToString & "p @ " & num_frame_rate.ToString & " utilisée.")
-                                op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=-2:" & num_used_resolution.ToString & " -r " & num_frame_rate.ToString & " -c:v wmv1 -b:v 500k -c:a wmav1 -b:a 128k -ar 44100 -ac 1 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
+
+                                Select Case num_used_resolution
+                                    Case Is <= 144 : num_used_bitrate = 150
+                                    Case Is <= 240 : num_used_bitrate = 350
+                                    Case Is <= 360 : num_used_bitrate = 550
+                                    Case Else : num_used_bitrate = 800
+                                End Select
+
+                                op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=-2:" & num_used_resolution.ToString & " -r " & num_frame_rate.ToString & " -c:v wmv1 -b:v " & num_used_bitrate.ToString & "k -c:a wmav1 -b:a 128k -ar 44100 -ac 2 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                             Case "rm"
                                 WriteLog("Conversion du fichier vidéo vers le format RealMedia (Codec vidéo RV10, codec audio AC3)...")
                                 'Format Real Media (code par Le Jarb aidé de Léo AI). A permis de faire fonctionner la lecture intégrée sous IE 3.0 et Windows 3.11.
@@ -2590,20 +2663,20 @@ Module Program
                                 If vt = RequestVideoType.ShortVideo Then
                                     WriteLog("Résolution 256p @ " & num_frame_rate.ToString & " utilisée.")
                                     'Une seule résolution, la seule réellement compatible 9:16 et qui soit multiple de 16, la plus "époque", les autres résolutions trouvées déformaient le ratio.
-                                    op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=144:256 -bufsize 448k -maxrate 50000k -q:v 7 -c:a ac3 -r " & num_frame_rate.ToString & " -c:v rv10 -b:a 192k """ & output_path & """ -ar 44100", "ffmpeg.exe", lock_file_output, last_view)
+                                    op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=144:256 -c:v rv10 -b:v 256k -maxrate 320k -bufsize 512k -c:a ac3 -r " & num_frame_rate.ToString & " -b:a 128k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                                 Else
                                     If num_used_resolution <= 120 Then
-                                        WriteLog("Résolution 120p @ " & num_frame_rate.ToString & " utilisée.")
-                                        op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=160:128 -bufsize 448k -maxrate 50000k -q:v 7 -c:a ac3 -r " & num_frame_rate.ToString & " -c:v rv10 -b:a 192k """ & output_path & """ -ar 44100", "ffmpeg.exe", lock_file_output, last_view)
+                                        WriteLog("Résolution 128p @ " & num_frame_rate.ToString & " utilisée.")
+                                        op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=160:128 -c:a ac3 -r " & num_frame_rate.ToString & " -c:v rv10 -b:v 100k -maxrate 140k -bufsize 280k -b:a 128k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                                     ElseIf num_used_resolution = 144 Then
                                         WriteLog("Résolution 144p @ " & num_frame_rate.ToString & " utilisée.")
-                                        op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=256:144 -bufsize 448k -maxrate 50000k -q:v 7 -c:a ac3 -r " & num_frame_rate.ToString & " -c:v rv10 -b:a 192k """ & output_path & """ -ar 44100", "ffmpeg.exe", lock_file_output, last_view)
+                                        op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=256:144 -c:a ac3 -r " & num_frame_rate.ToString & " -c:v rv10 -b:v 130k -maxrate 180k -bufsize 360k -b:a 128k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                                     ElseIf num_used_resolution = 240 Then
                                         WriteLog("Résolution 240p @ " & num_frame_rate.ToString & " utilisée.")
-                                        op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=320:240 -bufsize 448k -maxrate 50000k -q:v 7 -c:a ac3 -r " & num_frame_rate.ToString & " -c:v rv10 -b:a 192k """ & output_path & """ -ar 44100", "ffmpeg.exe", lock_file_output, last_view)
+                                        op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=320:240 -c:a ac3 -r " & num_frame_rate.ToString & " -c:v rv10 -b:v 256k -maxrate 320k -bufsize 512k -b:a 128k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                                     Else
                                         WriteLog("Résolution 360p @ " & num_frame_rate.ToString & " utilisée.")
-                                        op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=480:360 -bufsize 448k -maxrate 50000k -q:v 7 -c:a ac3 -r " & num_frame_rate.ToString & " -c:v rv10 -b:a 192k """ & output_path & """ -ar 44100", "ffmpeg.exe", lock_file_output, last_view)
+                                        op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=480:360 -c:a ac3 -r " & num_frame_rate.ToString & " -c:v rv10 -b:v 400k -maxrate 500k -bufsize 800k -b:a 128k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                                     End If
                                 End If
                             Case "3gp"
@@ -2611,7 +2684,7 @@ Module Program
                                 WriteLog("Conversion du fichier vidéo vers le format 3GP (Codec vidéo H.263, codec audio AMR-NB)...")
                                 If vt = RequestVideoType.ShortVideo Then
                                     WriteLog("Résolution 176p @ " & num_frame_rate.ToString & " utilisée.")
-                                    op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=144:176 -r " & num_frame_rate.ToString & " -c:v h263 -b:v 128k -c:a libopencore_amrnb -b:a 12.2k -ar 8000 -ac 1 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
+                                    op_conv_video = LaunchProcess("-i """ & destfile & """ -vf ""scale=176:144:force_original_aspect_ratio=decrease,pad=176:144:(ow-iw)/2:(oh-ih)/2"" -r " & num_frame_rate.ToString & " -c:v h263 -b:v 128k -c:a libopencore_amrnb -b:a 12.2k -ar 8000 -ac 1 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                                 Else
                                     Select Case num_used_resolution
                                         Case 96
@@ -2648,7 +2721,7 @@ Module Program
                                 'Format QuickTime (codec vidéo Sorenson SVQ1, surtout utilisé dans les années 2000, et codec audio MP3)
                                 If num_used_resolution >= 720 Then num_used_resolution = 480 'HQ indisponible
                                 WriteLog("Résolution " & num_used_resolution.ToString & "p @ " & num_frame_rate.ToString & " utilisée.")
-                                op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=-2:" & num_used_resolution.ToString & " -r " & num_frame_rate.ToString & " -c:v svq1 -q:v 3 -c:a libmp3lame -b:a 128k """ & output_path & """ -ar 44100", "ffmpeg.exe", lock_file_output, last_view)
+                                op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=-2:" & num_used_resolution.ToString & " -r " & num_frame_rate.ToString & " -c:v svq1 -q:v 3 -c:a libmp3lame -b:a 128k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                             Case "mov_mpeg4"
                                 'Format QuickTime (codec vidéo MPEG-4, audio MP3)
                                 If num_used_resolution >= 720 Then num_used_resolution = 480 'Bridé à 480p
@@ -2751,7 +2824,7 @@ Module Program
                             Case "avi_cinepak"
                                 'Cinepak version AVI, audio PCM
                                 WriteLog("Conversion du fichier vidéo vers le format AVI (Codec vidéo Cinepak, codec audio PCM)...")
-                                'Format AVI encodé avec Cinepak (codec répandu dans les années 90, et pris en charge par Windows 3.11, surtout accompagné du codec audio PCM).
+                                'Format AVI encodé avec Cinepak (codec répandu dans les années 90, et pris en charge par DOS ou Windows 3.11, surtout accompagné du codec audio PCM).
 
                                 If vt = RequestVideoType.ShortVideo Then
                                     WriteLog("Résolution 256p @ " & num_frame_rate.ToString & " utilisée.")
@@ -2763,7 +2836,7 @@ Module Program
                                     ElseIf num_used_resolution = 144 Then
                                         WriteLog("Résolution 144p @ " & num_frame_rate.ToString & " utilisée.")
                                         op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=256:144 -r " & num_frame_rate.ToString & " -c:v cinepak -c:a pcm_s16le -ar 44100 -ac 1 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
-                                    ElseIf num_used_resolution = 240 Then
+                                    Else
                                         WriteLog("Résolution 240p @ " & num_frame_rate.ToString & " utilisée.")
                                         op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=320:240 -r " & num_frame_rate.ToString & " -c:v cinepak -c:a pcm_s16le -ar 44100 -ac 1 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                                     End If
@@ -2772,7 +2845,7 @@ Module Program
                                 'Format MP4 - Codec vidéo: H.264, codec audio: AAC, avec le format pixel forcé à YUV420P pour éviter les erreurs d'affichage sur les vieux lecteurs. Baseline et level 3.0 avec pour rendre compatible avec les vieux lecteurs Android.
                                 WriteLog("Conversion du fichier vidéo vers le format MP4 (Codec vidéo H.264, codec audio AAC)...")
                                 WriteLog("Résolution " & num_used_resolution.ToString & "p @ " & num_frame_rate.ToString & " utilisée.")
-                                op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=-2:" & num_used_resolution.ToString & " -r " & num_frame_rate.ToString & " -c:v libx264 -preset fast -crf 23 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 192k """ & output_path & """ -ar 44100", "ffmpeg.exe", lock_file_output, last_view)
+                                op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=-2:" & num_used_resolution.ToString & " -r " & num_frame_rate.ToString & " -c:v libx264 -preset fast -crf 23 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 192k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                             Case "legacy_mp4"
                                 'Format MP4 - Adapté aux anciens Android
                                 WriteLog("Conversion du fichier vidéo vers le format MP4 (Profil adapté aux vieux lecteurs)...")
@@ -2782,17 +2855,33 @@ Module Program
                                 'Format Xvid, avec le conteneur AVI, et le codec audio MP3
                                 WriteLog("Conversion du fichier vidéo vers le format AVI (Codec vidéo Xvid, codec audio MP3)...")
                                 WriteLog("Résolution " & num_used_resolution.ToString & "p @ " & num_frame_rate.ToString & " utilisée.")
-                                op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=-2:" & num_used_resolution.ToString & " -r " & num_frame_rate.ToString & " -c:v libxvid -qscale:v 3 -vtag xvid -c:a libmp3lame -b:a 128k """ & output_path & """ -ar 44100", "ffmpeg.exe", lock_file_output, last_view)
+                                op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=-2:" & num_used_resolution.ToString & " -r " & num_frame_rate.ToString & " -c:v libxvid -qscale:v 3 -vtag xvid -c:a libmp3lame -b:a 128k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                             Case "flv"
                                 'Format FLV (Codec vidéo Sorenson Spark, audio MP3) [Macromedia Flash Video]
                                 WriteLog("Conversion du fichier vidéo vers le format vidéo Flash (Codec vidéo Sorenson Spark, codec audio MP3)...")
                                 WriteLog("Résolution " & num_used_resolution.ToString & "p @ " & num_frame_rate.ToString & " utilisée.")
-                                op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=-2:" & num_used_resolution.ToString & " -r " & num_frame_rate.ToString & " -c:v flv -b:v 500k -c:a libmp3lame -b:a 128k """ & output_path & """ -ar 44100", "ffmpeg.exe", lock_file_output, last_view)
+
+                                Select Case num_used_resolution
+                                    Case Is <= 144
+                                        num_used_bitrate = 200
+                                    Case Is <= 240
+                                        num_used_bitrate = 450
+                                    Case Is <= 360
+                                        num_used_bitrate = 800
+                                    Case Is <= 480
+                                        num_used_bitrate = 1200
+                                    Case Is <= 720
+                                        num_used_bitrate = 2500
+                                    Case Else
+                                        num_used_bitrate = 3000
+                                End Select
+
+                                op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=-2:" & num_used_resolution.ToString & " -r " & num_frame_rate.ToString & " -c:v flv -b:v " & num_used_bitrate.ToString & "k -c:a libmp3lame -b:a 128k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                             Case Else
                                 WriteLog("Aucun format de destination valide, usage d'un profil par défaut...")
                                 WriteLog("Résolution " & num_used_resolution.ToString & "p @ " & num_frame_rate.ToString & " utilisée.")
                                 'Codec par défaut
-                                op_conv_video = LaunchProcess("-i """ & destfile & """ -c:v mpeg1video -vf scale=-2:" & used_resolution & " -bufsize 442k -maxrate 50000k -q:v 7 -c:a mp2 -b:a 192k """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
+                                op_conv_video = LaunchProcess("-f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 -i """ & destfile & """ -map 1:v:0 -map 1:a:0? -map 0:a:0 -shortest -vf ""scale=352:240:force_original_aspect_ratio=decrease,pad=352:240:(ow-iw)/2:(oh-ih)/2,format=yuv420p"" -r 30000/1001 -g 18 -c:v mpeg1video -b:v 1150k -maxrate 1150k -minrate 1150k -bufsize 327680 -muxrate 1411200 -c:a mp2 -b:a 128k -ar 44100 -ac 2 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                         End Select
 
                         'WriteLog("Veuillez NE PAS FERMER la fenêtre.", ConsoleColor.DarkRed)
@@ -2807,6 +2896,8 @@ Module Program
                     End If
 
                     'Formatage de la page en HTML, avec lecteur intégré
+
+                    DownloadThumb(tmp_prop.Thumbnail, tmp_prop.ID, GetDuration(tmp_prop.Duration), "thumbnail") 'Obtenir la miniature pour le poster, ou en cas de navigation directe
 
                     If vt = RequestVideoType.WatchVideo Or vt = RequestVideoType.ShortVideo Then
                         patternpage.Append(InitValues(EscapeHtml(tmp_prop.Title), , wanted_skin, , used_player, , True))
@@ -2866,11 +2957,11 @@ Module Program
                                     player_width = 2560
                                     player_height = 1440
                                 Case "gold1"
-                                    'Format 16:10 standard
+                                    'Format 16:10 standard (proche du nombre d'or)
                                     player_width = 1280
                                     player_height = 800
                                 Case "gold2"
-                                    'Format 16:10 grand format
+                                    'Format 16:10 grand format (proche du nombre d'or)
                                     player_width = 1440
                                     player_height = 900
                                 Case "autoheight"
@@ -2959,9 +3050,10 @@ Module Program
                                     patternpage.AppendLine(" window.onresize = resizePlayer;")
                                     patternpage.AppendLine("</script>")
                                     patternpage.AppendLine()
-                                'ChatGPT m'a généré ce code.
+                                    'ChatGPT m'a généré ce code.
                                 Case "fulljs"
                                     'Plein écran avec Javascript
+                                    patternpage.Clear()
 
                                     If used_player = "video" Then
                                         patternpage.AppendLine("<!DOCTYPE html>")
@@ -2977,7 +3069,7 @@ Module Program
                                     patternpage.AppendLine("</HEAD>")
                                     patternpage.AppendLine()
 
-                                    patternpage.AppendLine("<BODY TEXT=""#FFFFFF"" BGCOLOR=""#000000"" ALINK=""#C2272F"" VLINK=""#C2272F"" STYLE=""display: block; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"" TOPMARGIN=0 LEFTMARGIN=0 MARGINHEIGHT=0 MARGINWIDTH=0>")
+                                    patternpage.AppendLine("<BODY TEXT=""#FFFFFF"" BGCOLOR=""#000000"" ALINK=""#C2272F"" VLINK=""#C2272F"" STYLE=""display: block; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px; overflow: auto;"" TOPMARGIN=0 LEFTMARGIN=0 MARGINHEIGHT=0 MARGINWIDTH=0>")
                                     patternpage.AppendLine("<script language=""javascript"">")
                                     patternpage.AppendLine(" function resizePlayer() {")
                                     patternpage.AppendLine("  var player = document.getElementById(""mainplayer"");")
@@ -2997,10 +3089,11 @@ Module Program
                                     patternpage.AppendLine("</script>")
                                     patternpage.AppendLine()
                                     player_prop = "%"
-                                'Code de ChatGPT modifié.
+                                    'Code de ChatGPT modifié.
                                 Case "fullscreen"
                                     'Plein écran avec HTML (peut dépasser le cadre)
                                     link_color = "#c2272f"
+                                    patternpage.Clear()
 
                                     If used_player = "video" Then
                                         patternpage.AppendLine("<!DOCTYPE html>")
@@ -3019,8 +3112,11 @@ Module Program
                                     patternpage.AppendLine("<BODY TEXT=""#FFFFFF"" BGCOLOR=""#000000"" ALINK=""#C2272F"" VLINK=""#C2272F"" STYLE=""display: block; padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;"" TOPMARGIN=0 LEFTMARGIN=0 MARGINHEIGHT=0 MARGINWIDTH=0>")
 
                                     player_width = 100
-                                    player_height = 100
+                                    player_height = 80
                                     player_prop = "%"
+                                Case Else
+                                    player_width = 640
+                                    player_height = 480 'Failsafe
                             End Select
                         Else
                             Select Case player_vsize
@@ -3043,7 +3139,7 @@ Module Program
                         End If
 
                         'Marge pour les contrôles
-                        If used_player <> "video" Then player_height += 20
+                        If used_player <> "video" And player_prop <> "%" Then player_height += 20
 
                         'Si aucun argument mot-clef n'est spécifié, les vidéos relatives regardent le titre de la vidéo
                         If String.IsNullOrEmpty(req) OrElse req.Length = 0 Then req = tmp_prop.Title
@@ -3075,6 +3171,8 @@ Module Program
                                             patternpage.AppendLine("  <TD WIDTH=400>")
                                         Case "vert3"
                                             patternpage.AppendLine("  <TD WIDTH=800>")
+                                        Case Else
+                                            patternpage.AppendLine("  <TD WIDTH=300>")
                                     End Select
                                 Else
                                     patternpage.AppendLine("  <TD WIDTH=""" & player_width.ToString & player_prop & """>")
@@ -3091,7 +3189,12 @@ Module Program
                                 patternpage.AppendLine("<!-- Intégration d'un objet ActiveX pour Windows Media Player 6.4 -->")
                                 patternpage.AppendLine()
 
-                                patternpage.AppendLine("<OBJECT ID=""mainplayer"" WIDTH=""" & player_width.ToString & player_prop & """ HEIGHT=""" & player_height.ToString & player_prop & """ CLASSID=""CLSID:22D6F312-B0F6-11D0-94AB-0080C74C7E95"">")
+                                If player_prop = "%" Then
+                                    patternpage.AppendLine("<OBJECT ID=""mainplayer"" WIDTH=""" & player_width.ToString & "%"" HEIGHT=""" & player_height.ToString & "%"" CLASSID=""CLSID:22D6F312-B0F6-11D0-94AB-0080C74C7E95"">")
+                                Else
+                                    patternpage.AppendLine("<OBJECT ID=""mainplayer"" WIDTH=""" & player_width.ToString & """ HEIGHT=""" & player_height.ToString & """ CLASSID=""CLSID:22D6F312-B0F6-11D0-94AB-0080C74C7E95"">")
+                                End If
+
                                 patternpage.AppendLine(" <PARAM NAME=""FileName"" VALUE=""" & GetHost() & "v/" & output_filename & """>")
                                 patternpage.AppendLine(" <PARAM NAME=""AutoStart"" VALUE=""true"">")
                                 patternpage.AppendLine(" <PARAM NAME=""EnableFullScreenControls"" VALUE=""true"">")
@@ -3101,17 +3204,18 @@ Module Program
                                 If vt = RequestVideoType.ShortVideo Then patternpage.AppendLine(" <PARAM NAME=""loop"" VALUE=""true""><SCRIPT LANGUAGE=""javascript"">mainplayer.settings.setMode(""loop"", true);</SCRIPT>")
                                 patternpage.AppendLine(" <PARAM NAME=""DisplaySize"" VALUE=4>")
 
-                                If IO.File.Exists(CurDir() & "\thumbs\" & LCase(GetShortName("thumbnail_" & tmp_prop.ID)) & ".jpg") Then
-                                    patternpage.AppendLine(" <PARAM NAME=""DefaultFrame"" VALUE=""" & GetHost() & "i/" & LCase(GetShortName("thumbnail_" & tmp_prop.ID)) & ".jpg"">")
+                                If IO.File.Exists(CurDir() & "\tmp_pic\" & LCase(GetShortName("thumbnail_" & tmp_prop.ID)) & ".jpg") Then
+                                    patternpage.AppendLine(" <PARAM NAME=""DefaultFrame"" VALUE=""" & GetHost() & "o/" & LCase(GetShortName("thumbnail_" & tmp_prop.ID)) & ".jpg"">")
                                 Else
                                     patternpage.AppendLine(" <PARAM NAME=""DefaultFrame"" VALUE=""" & GetHost() & "nopic.jpg"">")
                                 End If
 
                                 patternpage.AppendLine("</OBJECT>")
+                                patternpage.AppendLine()
                             Case "wmp"
                                 'Nouveau lecteur Windows Media (7.0 et +) intégré avec la balise <object> (ActiveX).
                                 patternpage.AppendLine("<!-- Intégration d'un objet ActiveX pour Windows Media Player 7.0 et plus -->")
-                                    patternpage.AppendLine()
+                                patternpage.AppendLine()
 
                                 If player_prop = "%" Then
                                     patternpage.AppendLine("<OBJECT ID=""mainplayer"" WIDTH=""" & player_width.ToString & "%"" HEIGHT=""" & player_height.ToString & "%"" CLASSID=""CLSID:6BF52A52-394A-11d3-B153-00C04F79FAA6"">")
@@ -3127,13 +3231,14 @@ Module Program
                                 patternpage.AppendLine(" <PARAM NAME=""ShowControls"" VALUE=""true"">")
                                 If vt = RequestVideoType.ShortVideo Then patternpage.AppendLine(" <PARAM NAME=""loop"" VALUE=""true""><SCRIPT LANGUAGE=""javascript"">mainplayer.settings.setMode(""loop"", true);</SCRIPT>")
 
-                                If Not IO.File.Exists(CurDir() & "\thumbs\" & LCase(GetShortName("thumbnail_" & tmp_prop.ID)) & ".jpg") Then
+                                If Not IO.File.Exists(CurDir() & "\tmp_pic\" & LCase(GetShortName("thumbnail_" & tmp_prop.ID)) & ".jpg") Then
                                     patternpage.AppendLine(" <PARAM NAME=""DefaultFrame"" VALUE=""" & GetHost() & "nopic.jpg"">")
                                 Else
-                                    patternpage.AppendLine(" <PARAM NAME=""DefaultFrame"" VALUE=""" & GetHost() & "i/" & LCase(GetShortName("thumbnail_" & tmp_prop.ID)) & ".jpg"">")
+                                    patternpage.AppendLine(" <PARAM NAME=""DefaultFrame"" VALUE=""" & GetHost() & "o/" & LCase(GetShortName("thumbnail_" & tmp_prop.ID)) & ".jpg"">")
                                 End If
 
                                 patternpage.AppendLine("</OBJECT>")
+                                patternpage.AppendLine()
                             Case "vlc"
                                 'Lecteur VLC Media Player (via ActiveX)
                                 patternpage.AppendLine("<!-- Intégration d'un objet ActiveX pour le lecteur VLC -->")
@@ -3158,6 +3263,7 @@ Module Program
                                 End If
 
                                 patternpage.AppendLine("</OBJECT>")
+                                patternpage.AppendLine()
                             Case "alt_vlc"
                                 'Lecteur VLC Media Player (via ActiveX aussi)
                                 patternpage.AppendLine("<!-- Intégration d'un objet ActiveX pour le lecteur VLC avec un identificateur de classe alternatif -->")
@@ -3177,17 +3283,19 @@ Module Program
                                 End If
 
                                 patternpage.AppendLine("</OBJECT>")
+                                patternpage.AppendLine()
                             Case "embed_vlc"
                                 'Lecteur VLC via la balise HTML embed.
                                 patternpage.AppendLine("<!-- Embarcation du plugin VLC -->")
                                 patternpage.AppendLine()
                                 patternpage.AppendLine("<EMBED ID=""mainplayer"" TYPE=""application/x-vlc-plugin"" SRC=""" & GetHost() & "v/" & output_filename & """ TARGET=""" & GetHost() & "v/" & output_filename & """ MRL=""" & GetHost() & "v/" & output_filename & """ WIDTH=""" & player_width.ToString & player_prop & """ HEIGHT=""" & player_height.ToString & player_prop & """ AUTPLAY=""true"" LOOP=""" & IIf(vt = RequestVideoType.ShortVideo, "true", "false") & """ />")
+                                patternpage.AppendLine()
                             Case "quicktime"
                                 'Lecteur QuickTime via ActiveX (Exclusivement sous Windows)
                                 patternpage.AppendLine("<!-- Intégration d'un objet ActiveX pour le lecteur Apple QuickTime. -->")
                                 patternpage.AppendLine()
 
-                                patternpage.AppendLine("<OBJECT ID=""mainplayer"" CLASSID=""CLSID:02BF25D5-8C17-4B23-BC80-D3488ABDDC6B"" WIDTH=""" & player_width.ToString & """ HEIGHT=""" & player_height.ToString & """>")
+                                patternpage.AppendLine("<OBJECT ID=""mainplayer"" CLASSID=""CLSID:02BF25D5-8C17-4B23-BC80-D3488ABDDC6B"" WIDTH=""" & player_width.ToString & player_prop & """ HEIGHT=""" & player_height.ToString & player_prop & """>")
                                 patternpage.AppendLine(" <PARAM NAME=""src"" VALUE=""" & GetHost() & "v/" & output_filename & """>")
                                 patternpage.AppendLine(" <PARAM NAME=""autoplay"" VALUE=""true"">")
                                 patternpage.AppendLine(" <PARAM NAME=""controller"" VALUE=""true"">")
@@ -3205,6 +3313,7 @@ Module Program
                                 patternpage.AppendLine("<!-- Embarcation d'un lecteur Apple QuickTime -->")
                                 patternpage.AppendLine()
                                 patternpage.AppendLine("<EMBED ID=""mainplayer"" SRC=""" & GetHost() & "v/" & output_filename & """ TYPE=""" & media_type & """ WIDTH=""" & player_width.ToString & player_prop & """ HEIGHT=""" & player_height.ToString & player_prop & """ CONTROLLER=""true"" AUTOPLAY=""true"" LOOP=""" & IIf(vt = RequestVideoType.ShortVideo, "true", "false") & """ />")
+                                patternpage.AppendLine()
                             Case "embed"
                                 'Balise <embed> générique, une syntaxe et un fonctionnement lancés par NetScape en 1995.
                                 patternpage.AppendLine("<!-- Embarcation du contenu multimédia avec la balise HTML embed. -->")
@@ -3217,13 +3326,14 @@ Module Program
                                 Else
                                     patternpage.AppendLine("<EMBED ID=""mainplayer"" SRC=""" & GetHost() & "v/" & output_filename & """ MRL=""" & GetHost() & "v/" & output_filename & """ TARGET=""" & GetHost() & "v/" & output_filename & """ HREF=""" & GetHost() & "v/" & output_filename & """ FILENAME=""" & GetHost() & "v/" & output_filename & """ URL=""" & GetHost() & "v/" & output_filename & """ TYPE=""" & media_type & """ WIDTH=""" & player_width.ToString & player_prop & """ HEIGHT=""" & player_height.ToString & player_prop & """ AUTOSTART=""true"" />")
                                 End If
+                                patternpage.AppendLine()
                             Case "video"
                                 'Balise <video> de HTML 5.0 (Standard W3C natif aux navigateurs récents)
                                 patternpage.AppendLine("<!-- Utilisation de la balise video de HTML5 -->")
                                 patternpage.AppendLine()
 
-                                If IO.File.Exists(CurDir() & "\thumbs\" & LCase(GetShortName("thumbnail_" & tmp_prop.ID)) & ".jpg") Then
-                                    patternpage.AppendLine("<video id=""mainplayer"" controls width=""" & player_width.ToString & player_prop & """ height=""" & player_height.ToString & player_prop & """ preload=""auto""" & IIf(vt = RequestVideoType.ShortVideo, " loop", String.Empty) & " autoplay=""true"" poster=""" & GetHost() & "i/" & LCase(GetShortName("thumbnail_" & tmp_prop.ID)) & ".jpg"">")
+                                If IO.File.Exists(CurDir() & "\tmp_pic\" & LCase(GetShortName("thumbnail_" & tmp_prop.ID)) & ".jpg") Then
+                                    patternpage.AppendLine("<video id=""mainplayer"" controls width=""" & player_width.ToString & player_prop & """ height=""" & player_height.ToString & player_prop & """ preload=""auto""" & IIf(vt = RequestVideoType.ShortVideo, " loop", String.Empty) & " autoplay=""true"" poster=""" & GetHost() & "o/" & LCase(GetShortName("thumbnail_" & tmp_prop.ID)) & ".jpg"">")
                                 Else
                                     patternpage.AppendLine("<video id=""mainplayer"" controls width=""" & player_width.ToString & player_prop & """ height=""" & player_height.ToString & player_prop & """ preload=""auto""" & IIf(vt = RequestVideoType.ShortVideo, " loop", String.Empty) & " autoplay=""true"" poster=""" & GetHost() & "nopic.jpg"">")
                                 End If
@@ -3231,13 +3341,14 @@ Module Program
                                 patternpage.AppendLine(" <source src=""" & GetHost() & "v/" & output_filename & """ type=""" & media_type & """ />")
                                 patternpage.AppendLine(" <P ALIGN=CENTER>Votre navigateur ne semble pas prendre en charge la balise video de HTML5.<BR><BR>Vous pouvez cliquer sur <A HREF=""/config.cgi"">ce lien</A> pour adapter les paramètres de RetroYT à votre configuration.</P>")
                                 patternpage.AppendLine("</video>")
+                                patternpage.AppendLine()
                             Case "alt_video"
                                 'Balise <video> de HTML 5.0 (Pour les plateformes Nintendo, SONY et Android)
                                 patternpage.AppendLine("<!-- Utilisation de la balise video de HTML5 (version adaptée pour les vieilles versions d'Android et les consoles de salon connectées) -->")
                                 patternpage.AppendLine()
 
-                                If IO.File.Exists(CurDir() & "\thumbs\" & LCase(GetShortName("thumbnail_" & tmp_prop.ID)) & ".jpg") Then
-                                    patternpage.AppendLine("<video id=""mainplayer"" webkit-playsinline playsinline controls width=""" & player_width.ToString & player_prop & """ height=""" & player_height.ToString & player_prop & """ preload=""auto""" & IIf(vt = RequestVideoType.ShortVideo, " loop", String.Empty) & " autoplay=""true"" onClick=""this.play();"" poster=""" & GetHost() & "i/" & LCase(GetShortName("thumbnail_" & tmp_prop.ID)) & ".jpg"">")
+                                If IO.File.Exists(CurDir() & "\tmp_pic\" & LCase(GetShortName("thumbnail_" & tmp_prop.ID)) & ".jpg") Then
+                                    patternpage.AppendLine("<video id=""mainplayer"" webkit-playsinline playsinline controls width=""" & player_width.ToString & player_prop & """ height=""" & player_height.ToString & player_prop & """ preload=""auto""" & IIf(vt = RequestVideoType.ShortVideo, " loop", String.Empty) & " autoplay=""true"" onClick=""this.play();"" poster=""" & GetHost() & "o/" & LCase(GetShortName("thumbnail_" & tmp_prop.ID)) & ".jpg"">")
                                 Else
                                     patternpage.AppendLine("<video id=""mainplayer"" webkit-playsinline playsinline controls width=""" & player_width.ToString & player_prop & """ height=""" & player_height.ToString & player_prop & """ preload=""auto""" & IIf(vt = RequestVideoType.ShortVideo, " loop", String.Empty) & " autoplay=""true"" onClick=""this.play();"" poster=""" & GetHost() & "nopic.jpg"">")
                                 End If
@@ -3245,6 +3356,7 @@ Module Program
                                 patternpage.AppendLine(" <source src=""" & GetHost() & "v/" & output_filename & """ type=""" & media_type & """ />")
                                 patternpage.AppendLine(" <P ALIGN=CENTER>Votre navigateur ne semble pas prendre en charge la balise video de HTML5.<BR><BR>Vous pouvez cliquer sur <A HREF=""/config.cgi"">ce lien</A> pour adapter les paramètres de RetroYT à votre configuration.</P>")
                                 patternpage.AppendLine("</video>")
+                                patternpage.AppendLine()
                             Case "realplayer"
                                 'Intégration du lecteur Real Player (Le code ci-dessous a été créé par Le Jarb, qui s'est appuyé sur Léo AI. Merci pour son implémentation réussie du plugin Real Player, rendant la lecture intégrée sur navigateur possible sous Windows 3.11/NT 3.51)
                                 patternpage.AppendLine("<!-- Embarcation du lecteur Real Player 5.0 -->")
@@ -3311,6 +3423,7 @@ Module Program
                                 patternpage.AppendLine()
 
                                 patternpage.AppendLine("<EMBED SRC=""/player.swf"" LOOP=""" & IIf(vt = RequestVideoType.ShortVideo, "true", "false") & """ WIDTH=""" & player_width.ToString & player_prop & """ HEIGHT=""" & player_height.ToString & player_prop & """ ID=""mainplayer"" allowfullscreen=""true"" allowscriptaccess=""always"" flashvars=""file=" & GetHost() & "v/" & output_filename & """ type=""application/x-shockwave-flash"" />")
+                                patternpage.AppendLine()
                             Case "activex_flash"
                                 'Flash via ActiveX
                                 patternpage.AppendLine("<!-- Intégration d'un objet ActiveX pour le lecteur Flash Player -->")
@@ -3336,6 +3449,7 @@ Module Program
                                 patternpage.AppendLine("<!-- Fallback vers une intégration générique via la balise HTML embed -->")
                                 patternpage.AppendLine()
                                 patternpage.AppendLine("<EMBED ID=""mainplayer"" SRC=""" & GetHost() & "v/" & output_filename & """ MRL=""" & GetHost() & "v/" & output_filename & """ TARGET=""" & GetHost() & "v/" & output_filename & """ HREF=""" & GetHost() & "v/" & output_filename & """ FILENAME=""" & GetHost() & "v/" & output_filename & """ URL=""" & GetHost() & "v/" & output_filename & """ TYPE=""" & media_type & """ WIDTH=""" & player_width.ToString & player_prop & """ HEIGHT=""" & player_height.ToString & player_prop & """ autostart=""true"" LOOP=""" & IIf(vt = RequestVideoType.ShortVideo, "true", "false") & """ />")
+                                patternpage.AppendLine()
                         End Select
 
                         If vt = RequestVideoType.WatchVideo Or vt = RequestVideoType.ShortVideo Then
@@ -3818,8 +3932,15 @@ Module Program
                                 End If
 
                                 patternpage.AppendLine("</TABLE></CENTER><BR><BR><BR>")
-                                patternpage.AppendLine("<CENTER><P ALIGN=CENTER STYLE=""display: block; background-color: black; color: white; border-radius: 4px; padding: 4px 4px 4px 4px; margin-left: auto; margin-right: auto; text-align: center; width: 90%;""><B>RetroYT 1.0</B> - Copyright &copy; 2026, tous droits réservés. YouTube est une propriété de Google.</P></CENTER><CENTER><P ALIGN=CENTER><A HREF=""/feed"" STYLE=""color: " & link_color & """>Index</A> - <A HREF=""/about.htm"" STYLE=""color: " & link_color & """>Informations</A> - <A HREF=""config.cgi"">Paramètres</A> - <A HREF=""debug.cgi"">Débogage</A> - <A HREF=""cache.cgi"">Cache des vidéos</A> - <A HREF=""/lucky"">Mode chanceux</A></P></CENTER>" & vbCrLf &
-    "<!-- Préchargement des images utilisées par les différents skins -->" & vbCrLf & "<IMG SRC=""btn_mint.png"" alt=""Button Mint Cold"" WIDTH=1 HEIGHT=1 /><IMG SRC=""hot_mint.png"" alt=""Button Mint Hot"" WIDTH=1 HEIGHT=1 /><IMG SRC=""btn_aqua.png"" alt=""Button Aqua Cold"" WIDTH=1 HEIGHT=1 /><IMG SRC=""hot_aqua.png"" alt=""Button Aqua Hot"" WIDTH=1 HEIGHT=1 /><IMG SRC=""btn_grad.png"" alt=""Button Red Cold"" WIDTH=1 HEIGHT=1 /><IMG SRC=""hot_grad.png"" alt=""Button Red Hot"" WIDTH=1 HEIGHT=1 /><IMG SRC=""btn_pink.png"" alt=""Button Pink Cold"" WIDTH=1 HEIGHT=1 /><IMG SRC=""hot_pink.png"" alt=""Button Pink Hot"" WIDTH=1 HEIGHT=1 /><IMG SRC=""btn_gold.png"" alt=""Button Gold Cold"" WIDTH=1 HEIGHT=1 /><IMG SRC=""hot_gold.png"" alt=""Button Gold Hot"" WIDTH=1 HEIGHT=1 />" & vbCrLf & "<BR><BR></BODY>" & vbCrLf & "</HTML>" & vbCrLf)
+
+                                If vt = RequestVideoType.ShortVideo Then
+                                    patternpage.AppendLine("<CENTER><P ALIGN=CENTER STYLE=""display: block; background-color: black; color: white; border-radius: 4px; padding: 4px 4px 4px 4px; margin-left: auto; margin-right: auto; text-align: center; width: 800px;""><B>RetroYT 1.0</B> - Copyright &copy; 2026, tous droits réservés. YouTube est une propriété de Google.</P></CENTER><CENTER><P ALIGN=CENTER><A HREF=""/feed"" STYLE=""color: " & link_color & """>Index</A> - <A HREF=""/about.htm"" STYLE=""color: " & link_color & """>Informations</A> - <A HREF=""config.cgi"">Paramètres</A> - <A HREF=""debug.cgi"">Débogage</A> - <A HREF=""cache.cgi"">Cache des vidéos</A> - <A HREF=""/lucky"">Mode chanceux</A></P></CENTER>" & vbCrLf &
+                                                           "<!-- Préchargement des images utilisées par les différents skins -->" & vbCrLf & "<IMG SRC=""btn_mint.png"" alt=""Button Mint Cold"" WIDTH=1 HEIGHT=1 /><IMG SRC=""hot_mint.png"" alt=""Button Mint Hot"" WIDTH=1 HEIGHT=1 /><IMG SRC=""btn_aqua.png"" alt=""Button Aqua Cold"" WIDTH=1 HEIGHT=1 /><IMG SRC=""hot_aqua.png"" alt=""Button Aqua Hot"" WIDTH=1 HEIGHT=1 /><IMG SRC=""btn_grad.png"" alt=""Button Red Cold"" WIDTH=1 HEIGHT=1 /><IMG SRC=""hot_grad.png"" alt=""Button Red Hot"" WIDTH=1 HEIGHT=1 /><IMG SRC=""btn_pink.png"" alt=""Button Pink Cold"" WIDTH=1 HEIGHT=1 /><IMG SRC=""hot_pink.png"" alt=""Button Pink Hot"" WIDTH=1 HEIGHT=1 /><IMG SRC=""btn_gold.png"" alt=""Button Gold Cold"" WIDTH=1 HEIGHT=1 /><IMG SRC=""hot_gold.png"" alt=""Button Gold Hot"" WIDTH=1 HEIGHT=1 />" & vbCrLf & "<BR><BR></BODY>" & vbCrLf & "</HTML>" & vbCrLf)
+                                Else
+                                    patternpage.AppendLine("<CENTER><P ALIGN=CENTER STYLE=""display: block; background-color: black; color: white; border-radius: 4px; padding: 4px 4px 4px 4px; margin-left: auto; margin-right: auto; text-align: center; width: 90%;""><B>RetroYT 1.0</B> - Copyright &copy; 2026, tous droits réservés. YouTube est une propriété de Google.</P></CENTER><CENTER><P ALIGN=CENTER><A HREF=""/feed"" STYLE=""color: " & link_color & """>Index</A> - <A HREF=""/about.htm"" STYLE=""color: " & link_color & """>Informations</A> - <A HREF=""config.cgi"">Paramètres</A> - <A HREF=""debug.cgi"">Débogage</A> - <A HREF=""cache.cgi"">Cache des vidéos</A> - <A HREF=""/lucky"">Mode chanceux</A></P></CENTER>" & vbCrLf &
+                                                           "<!-- Préchargement des images utilisées par les différents skins -->" & vbCrLf & "<IMG SRC=""btn_mint.png"" alt=""Button Mint Cold"" WIDTH=1 HEIGHT=1 /><IMG SRC=""hot_mint.png"" alt=""Button Mint Hot"" WIDTH=1 HEIGHT=1 /><IMG SRC=""btn_aqua.png"" alt=""Button Aqua Cold"" WIDTH=1 HEIGHT=1 /><IMG SRC=""hot_aqua.png"" alt=""Button Aqua Hot"" WIDTH=1 HEIGHT=1 /><IMG SRC=""btn_grad.png"" alt=""Button Red Cold"" WIDTH=1 HEIGHT=1 /><IMG SRC=""hot_grad.png"" alt=""Button Red Hot"" WIDTH=1 HEIGHT=1 /><IMG SRC=""btn_pink.png"" alt=""Button Pink Cold"" WIDTH=1 HEIGHT=1 /><IMG SRC=""hot_pink.png"" alt=""Button Pink Hot"" WIDTH=1 HEIGHT=1 /><IMG SRC=""btn_gold.png"" alt=""Button Gold Cold"" WIDTH=1 HEIGHT=1 /><IMG SRC=""hot_gold.png"" alt=""Button Gold Hot"" WIDTH=1 HEIGHT=1 />" & vbCrLf & "<BR><BR></BODY>" & vbCrLf & "</HTML>" & vbCrLf)
+                                End If
+
                             End If
                         End If
 
@@ -3964,6 +4085,33 @@ Module Program
                 req = req.Replace("+", " ")
 
                 If Not String.IsNullOrEmpty(req) Then
+                    If req.Length > 64 Then
+                        patternpage.AppendLine(InitValues("Erreur de recherche", , wanted_skin, , used_player))
+                        'patternpage &= " <HR WIDTH=880 ALIGN=CENTER /><BR>" & vbCrLf
+                        patternpage.AppendLine(" <CENTER><H1 CLASS=""black_label"">Message d'erreur !</H1></CENTER>")
+                        patternpage.AppendLine(" <P ALIGN=CENTER><BR><B><FONT SIZE=2>Veuillez spécifier un mot-clef inférieur à 64 caractères.<BR><BR>Cliquez <A HREF=""/feed"">ici</A> pour retourner à l'index.</FONT></B></P><BR><BR><DIV CLASS=""bodysep""></DIV>")
+                        patternpage.AppendLine()
+                        patternpage.AppendLine(footer)
+                        WriteLog("L'utilisateur a envoyé un mot-clef trop long (de " & req.Length.ToString & " caractères).", ConsoleColor.Red, client)
+
+                        Dim req_resp2 As String =
+                            "HTTP/" & http_ver & " 200 OK" & vbCrLf &
+                            "Content-Type: text/html; charset=iso-8859-1" & vbCrLf &
+                            "Content-Length: " & iso.GetBytes(patternpage.ToString).Length.ToString & vbCrLf &
+                            "Connection: close" & vbCrLf &
+                            "Accept-Ranges: bytes" & vbCrLf & vbCrLf & patternpage.ToString
+
+                        Dim req_data2 As Byte() = iso.GetBytes(req_resp2)
+
+                        Try
+                            stream.Write(req_data2, 0, req_data2.Length)
+                        Catch ex As Exception
+                            WriteLog("Erreur lors de l'envoi de la réponse au client: " & ex.Message, ConsoleColor.Red)
+                        End Try
+                        client.Close()
+                        Exit Sub
+                    End If
+
                     If req.Contains("&") And Not req.EndsWith("&") Then
                         Dim req_f As Integer = req.IndexOf("&")
                         get_params = req.Remove(0, req_f)
@@ -3994,6 +4142,7 @@ Module Program
 
                     'Récupération des lignes
                     If String.IsNullOrEmpty(output) Then
+                        patternpage.AppendLine("<CENTER><P ALIGN=CENTER CLASS=""black_label""><FONT SIZE=4><B>Résultats pour la recherche de '" & EscapeHtml(req) & "' :</B></FONT></P></CENTER><BR>")
                         patternpage.AppendLine(" <P ALIGN=CENTER><BR><B><FONT SIZE=4>Aucun résultat trouvé !</FONT></B></P><DIV CLASS=""bodysep"" STYLE=""height: 500px;""></DIV><BR><BR>")
                         patternpage.AppendLine()
                         WriteLog("La recherche du mot-clef '" & req & "' n'a donné aucun résultat.")
@@ -4059,6 +4208,8 @@ Module Program
 
                                 WriteLog("La recherche du mot-clef '" & req & "' a donné " & lines.Count.ToString & " résultat(s).")
 
+                                Dim result_count As Integer = 0
+
                                 For Each line In lines
 
                                     line = line.Replace(vbLf, String.Empty)
@@ -4121,6 +4272,10 @@ Module Program
                                             End If
                                         End SyncLock
 
+                                        'Limiter la recherche à 40 résultats
+                                        result_count += 1
+                                        If result_count > number_of_results Then Exit For
+
                                         'Affichage d'une ligne dans les recherches, sous la forme d'une miniature accompagnée de quelques métadonnées.
                                         patternpage.AppendLine("   <TR CLASS=""survol"">")
                                         patternpage.AppendLine("    <TD WIDTH=160 HEIGHT=100>")
@@ -4182,7 +4337,7 @@ Module Program
                     Else
                         patternpage.AppendLine(InitValues("Erreur de recherche", , wanted_skin, , used_player))
                         'patternpage &= " <HR WIDTH=880 ALIGN=CENTER /><BR>" & vbCrLf
-                        patternpage.AppendLine(" <CENTER><H1 CLASS=""black_label"">Message d'erreur</H1></CENTER>")
+                        patternpage.AppendLine(" <CENTER><H1 CLASS=""black_label"">Message d'erreur !</H1></CENTER>")
                         patternpage.AppendLine(" <P ALIGN=CENTER><BR><B><FONT SIZE=2>Veuillez spécifier un mot-clef pour que la recherche puisse avoir lieu.<BR><BR>Cliquez <A HREF=""/feed"">ici</A> pour retourner à l'index.</FONT></B></P><BR><BR><DIV CLASS=""bodysep""></DIV>")
                         patternpage.AppendLine()
                         patternpage.AppendLine(footer)
@@ -4561,7 +4716,7 @@ Module Program
             End If
 
             patternpage.AppendLine(InitValues("Configuration client", , wanted_skin, , used_player, , True))
-            patternpage.AppendLine("<BR><CENTER><H1 CLASS=""black_label"" STYLE=""width: 780px;""><B>Configuration du client RetroYT :</B></H1></CENTER><BR>")
+            patternpage.AppendLine("<BR><CENTER><H1 CLASS=""black_label"" STYLE=""width: 780px;""><B>Configuration du client RetroYT</B></H1></CENTER><BR>")
             patternpage.AppendLine()
 
             If request.Contains("message=gotreset") Then
@@ -4638,7 +4793,7 @@ Module Program
             patternpage.AppendLine("	   <OPTION VALUE=""avi_cinepak""" & selected_avi_cinepak & ">AVI (Cinepak, PCM)</OPTION>")
             patternpage.AppendLine("	   <OPTION VALUE=""xvid""" & selected_xvid & ">AVI (Xvid, MP3)</OPTION>")
             patternpage.AppendLine("	   <OPTION VALUE=""avi_mjpeg""" & selected_avi_mjpeg & ">AVI (MJPEG, PCM)</OPTION>")
-            patternpage.AppendLine("	   <OPTION VALUE=""avi_yuv""" & selected_avi_yuv & ">AVI (YUV, PCM) [!]</OPTION>")
+            patternpage.AppendLine("	   <OPTION VALUE=""avi_yuv""" & selected_avi_yuv & ">AVI (RGB24, PCM) [Lourd]</OPTION>")
             patternpage.AppendLine("       <OPTION VALUE=""wmv1""" & selected_oldwmv & ">WMV (WMV1, WMAv1)</OPTION>")
             patternpage.AppendLine("	   <OPTION VALUE=""wmv2""" & selected_wmv & ">WMV (WMV2, WMAv2)</OPTION>")
             If (Not old_ie) Then patternpage.AppendLine("	   <OPTION DISABLED></OPTION>")
@@ -4653,7 +4808,7 @@ Module Program
             patternpage.AppendLine("	   <OPTION VALUE=""mp4""" & selected_mp4 & ">MP4 (H.264, AAC)</OPTION>")
             patternpage.AppendLine("	   <OPTION VALUE=""legacy_mp4""" & selected_mp4_legacy & ">MP4 (Pour vieux lecteurs)</OPTION>")
             patternpage.AppendLine("	   <OPTION VALUE=""mpeg1""" & selected_mpg & ">MPEG (MPEG-1 100% compatible, MP2)</OPTION>")
-            patternpage.AppendLine("	   <OPTION VALUE=""recent_mpeg1""" & selected_mpg & ">MPEG (MPEG-1, MP2)</OPTION>")
+            patternpage.AppendLine("	   <OPTION VALUE=""recent_mpeg1""" & selected_mpg_recent & ">MPEG (MPEG-1, MP2)</OPTION>")
             patternpage.AppendLine("       <OPTION VALUE=""rm""" & selected_rm & ">Real Media (RV10, AC3)</OPTION>")
             patternpage.AppendLine("       <OPTION VALUE=""3gp""" & selected_3gp & ">3GP (H.263, AMR-NB)</OPTION>")
             If (Not old_ie) Then patternpage.AppendLine("	   <OPTION DISABLED></OPTION>")
@@ -5823,107 +5978,107 @@ Module Program
                     End If
                 Else
                     If vid_offset * disp_vids_per_channel > channel_num_vids Then
-                            vid_offset = 0 'Si l'offset dépasse le nombre de vidéos
-                        End If
+                        vid_offset = 0 'Si l'offset dépasse le nombre de vidéos
+                    End If
 
-                        Dim vc As Integer = 0
+                    Dim vc As Integer = 0
 
-                        compiledpage.AppendLine("<CENTER><TABLE BORDER=0 ALIGN=CENTER CELLPADDING=24 CELLSPACING=0>")
-                        compiledpage.AppendLine(" <TR>")
+                    compiledpage.AppendLine("<CENTER><TABLE BORDER=0 ALIGN=CENTER CELLPADDING=24 CELLSPACING=0>")
+                    compiledpage.AppendLine(" <TR>")
 
-                        For i As Integer = vid_offset * disp_vids_per_channel To vid_offset * disp_vids_per_channel + disp_vids_per_channel - 1
-                            Dim tmp_prop As New VideoProperties
+                    For i As Integer = vid_offset * disp_vids_per_channel To vid_offset * disp_vids_per_channel + disp_vids_per_channel - 1
+                        Dim tmp_prop As New VideoProperties
 
-                            If i < channel_num_vids Then
-                                vid_identifiers(i) = vid_identifiers(i).Replace(vbLf, String.Empty)
+                        If i < channel_num_vids Then
+                            vid_identifiers(i) = vid_identifiers(i).Replace(vbLf, String.Empty)
 
-                                If LooksLikeYoutubeID(vid_identifiers(i)) Then
-                                    Dim watcharg As String = vid_identifiers(i)
+                            If LooksLikeYoutubeID(vid_identifiers(i)) Then
+                                Dim watcharg As String = vid_identifiers(i)
 
-                                    SyncLock video_props
-                                        If video_props.Count > 1000 Then
-                                            Do Until video_props.Count = 1000
-                                                video_props.Remove(video_props.Keys(0))
-                                            Loop
-                                        End If
+                                SyncLock video_props
+                                    If video_props.Count > 1000 Then
+                                        Do Until video_props.Count = 1000
+                                            video_props.Remove(video_props.Keys(0))
+                                        Loop
+                                    End If
 
-                                        If Not video_props.ContainsKey(watcharg) Then
+                                    If Not video_props.ContainsKey(watcharg) Then
 
-                                            Dim op_get_vid As OutputResponse = LaunchProcess("--print ""%(id)s<|>%(title)s<|>%(view_count)s<|>%(upload_date)s<|>%(uploader)s<|>%(thumbnail)s<|>%(duration)s<|>%(width)s<|>%(height)s<|>%(description)s<|>%(channel_id)s<|>%(like_count)s<|>%(dislike_count)s"" --no-warnings ""https://www.youtube.com/watch?v=" & watcharg & """")
-                                            Dim output3 As String = op_get_vid.OutputData
-                                            output3 = output3.Replace(vbLf, String.Empty)
-                                            output3 = output3.Replace(vbCr, String.Empty)
-                                            If output3.EndsWith("<|>") Then output3 = output3.Remove(output3.Length - 3, 3)
-                                            Dim err3 As String = op_get_vid.ErrorData
+                                        Dim op_get_vid As OutputResponse = LaunchProcess("--print ""%(id)s<|>%(title)s<|>%(view_count)s<|>%(upload_date)s<|>%(uploader)s<|>%(thumbnail)s<|>%(duration)s<|>%(width)s<|>%(height)s<|>%(description)s<|>%(channel_id)s<|>%(like_count)s<|>%(dislike_count)s"" --no-warnings ""https://www.youtube.com/watch?v=" & watcharg & """")
+                                        Dim output3 As String = op_get_vid.OutputData
+                                        output3 = output3.Replace(vbLf, String.Empty)
+                                        output3 = output3.Replace(vbCr, String.Empty)
+                                        If output3.EndsWith("<|>") Then output3 = output3.Remove(output3.Length - 3, 3)
+                                        Dim err3 As String = op_get_vid.ErrorData
 
-                                            If Not String.IsNullOrEmpty(output3) Then
-                                                Dim output_elements() As String = Nothing
+                                        If Not String.IsNullOrEmpty(output3) Then
+                                            Dim output_elements() As String = Nothing
 
-                                                Try
-                                                    output_elements = output3.Split("<|>")
+                                            Try
+                                                output_elements = output3.Split("<|>")
 
-                                                    For j As Integer = 0 To output_elements.Count - 1
-                                                        For k As Integer = 0 To &H1F
-                                                            output_elements(j) = output_elements(j).Replace(Chr(k), String.Empty)
-                                                        Next
+                                                For j As Integer = 0 To output_elements.Count - 1
+                                                    For k As Integer = 0 To &H1F
+                                                        output_elements(j) = output_elements(j).Replace(Chr(k), String.Empty)
                                                     Next
+                                                Next
 
-                                                    output_elements(9) = output_elements(9).Replace(vbCrLf, "<BR>")
-                                                    output_elements(9) = output_elements(9).Replace(vbCr, "<BR>")
-                                                    output_elements(9) = output_elements(9).Replace(vbLf, "<BR>")
+                                                output_elements(9) = output_elements(9).Replace(vbCrLf, "<BR>")
+                                                output_elements(9) = output_elements(9).Replace(vbCr, "<BR>")
+                                                output_elements(9) = output_elements(9).Replace(vbLf, "<BR>")
 
-                                                    tmp_prop.ID = output_elements(0)
-                                                    tmp_prop.Title = CleanText(output_elements(1))
-                                                    tmp_prop.Views = IIf(LCase(output_elements(2)) = "na", "0", GetThousands(output_elements(2)))
-                                                    tmp_prop.DateOfRelease = GetDate(output_elements(3))
-                                                    tmp_prop.Creator = CleanText(output_elements(4))
-                                                    tmp_prop.Thumbnail = output_elements(5)
-                                                    tmp_prop.Channel_URL = "/channel.cgi?id=" & CleanText(output_elements(10))
-                                                    tmp_prop.Like_Count = output_elements(11)
-                                                    tmp_prop.Dislike_Count = output_elements(12)
+                                                tmp_prop.ID = output_elements(0)
+                                                tmp_prop.Title = CleanText(output_elements(1))
+                                                tmp_prop.Views = IIf(LCase(output_elements(2)) = "na", "0", GetThousands(output_elements(2)))
+                                                tmp_prop.DateOfRelease = GetDate(output_elements(3))
+                                                tmp_prop.Creator = CleanText(output_elements(4))
+                                                tmp_prop.Thumbnail = output_elements(5)
+                                                tmp_prop.Channel_URL = "/channel.cgi?id=" & CleanText(output_elements(10))
+                                                tmp_prop.Like_Count = output_elements(11)
+                                                tmp_prop.Dislike_Count = output_elements(12)
 
-                                                    If LCase(output_elements(6)) = "na" Then
-                                                        tmp_prop.Duration = -1
-                                                    Else
-                                                        tmp_prop.Duration = CInt(output_elements(6))
+                                                If LCase(output_elements(6)) = "na" Then
+                                                    tmp_prop.Duration = -1
+                                                Else
+                                                    tmp_prop.Duration = CInt(output_elements(6))
+                                                End If
+
+                                                tmp_prop.Dimensions = IIf(IsNumeric(output_elements(7)), output_elements(7), 640) & ":" & IIf(IsNumeric(output_elements(8)), output_elements(8), 480)
+                                                tmp_prop.Description = CleanText(output_elements(9))
+                                                tmp_prop.DateAdded = Now
+
+                                                Call DownloadThumb(tmp_prop.Thumbnail, tmp_prop.ID, GetDuration(tmp_prop.Duration), "thumbnail")
+
+                                                SyncLock video_props
+                                                    If Not video_props.ContainsKey(watcharg) Then
+                                                        Try
+                                                            If video_props.Count > 1000 Then
+                                                                Do Until video_props.Count = 1000
+                                                                    video_props.Remove(video_props.Keys(0))
+                                                                Loop
+                                                            End If
+
+                                                            video_props.Add(watcharg, tmp_prop)
+                                                        Catch ex As Exception
+
+                                                        End Try
                                                     End If
+                                                End SyncLock
+                                            Catch ex As Exception
 
-                                                    tmp_prop.Dimensions = IIf(IsNumeric(output_elements(7)), output_elements(7), 640) & ":" & IIf(IsNumeric(output_elements(8)), output_elements(8), 480)
-                                                    tmp_prop.Description = CleanText(output_elements(9))
-                                                    tmp_prop.DateAdded = Now
-
-                                                    Call DownloadThumb(tmp_prop.Thumbnail, tmp_prop.ID, GetDuration(tmp_prop.Duration), "thumbnail")
-
-                                                    SyncLock video_props
-                                                        If Not video_props.ContainsKey(watcharg) Then
-                                                            Try
-                                                                If video_props.Count > 1000 Then
-                                                                    Do Until video_props.Count = 1000
-                                                                        video_props.Remove(video_props.Keys(0))
-                                                                    Loop
-                                                                End If
-
-                                                                video_props.Add(watcharg, tmp_prop)
-                                                            Catch ex As Exception
-
-                                                            End Try
-                                                        End If
-                                                    End SyncLock
-                                                Catch ex As Exception
-
-                                                End Try
-                                            Else
-                                                'Aucune vidéo obtenue, je laisse aller le code, ça va juste afficher une vidéo avec "Titre inconnu".
-                                            End If
-
+                                            End Try
                                         Else
-                                            tmp_prop = video_props(watcharg)
+                                            'Aucune vidéo obtenue, je laisse aller le code, ça va juste afficher une vidéo avec "Titre inconnu".
                                         End If
-                                    End SyncLock
 
-                                    vc += 1
+                                    Else
+                                        tmp_prop = video_props(watcharg)
+                                    End If
+                                End SyncLock
 
-                                    compiledpage.AppendLine("  <TD WIDTH=160 VALIGN=TOP CLASS=""survol"">")
+                                vc += 1
+
+                                compiledpage.AppendLine("  <TD WIDTH=160 VALIGN=TOP CLASS=""survol"">")
 
                                 If String.IsNullOrEmpty(tmp_prop.ID) OrElse tmp_prop.ID.Length = 0 Then
                                     If IO.File.Exists(CurDir() & "\thumbs\" & LCase(GetShortName("thumbnail_" & tmp_prop.ID)) & ".jpg") Then
@@ -5955,115 +6110,115 @@ Module Program
                                     End If
 
                                     If display_stream_button Then compiledpage.Append(" <A HREF=""/stream?v=" & tmp_prop.ID & """><IMG SRC=""playbtn.gif"" BORDER=0 ALT=""Flux direct"" /></A>")
-                                        compiledpage.AppendLine()
-                                        compiledpage.AppendLine("<BR>")
-                                        compiledpage.AppendLine("Date:&nbsp;" & tmp_prop.DateOfRelease & "<BR>Vues:&nbsp;" & tmp_prop.Views.Replace(" ", "&nbsp;") & "</P>")
-                                        compiledpage.AppendLine("  </TD>")
-                                    End If
-
-                                    If (vc Mod 3 = 0) Then compiledpage.AppendLine(" </TR>" & vbCrLf & vbCrLf & "  <TR>")
-                                Else
-                                    vc += 1
-                                    compiledpage.AppendLine("  <TD WIDTH=160 VALIGN=TOP CLASS=""survol"">")
-                                    compiledpage.AppendLine("   <!-- Data error: VID_ID.Length=" & vid_identifiers.Length.ToString & " -->")
+                                    compiledpage.AppendLine()
+                                    compiledpage.AppendLine("<BR>")
+                                    compiledpage.AppendLine("Date:&nbsp;" & tmp_prop.DateOfRelease & "<BR>Vues:&nbsp;" & tmp_prop.Views.Replace(" ", "&nbsp;") & "</P>")
                                     compiledpage.AppendLine("  </TD>")
-                                    If (vc Mod 3 = 0) Then compiledpage.AppendLine(" </TR>" & vbCrLf & vbCrLf & "  <TR>")
                                 End If
-                            End If
-                        Next
 
-                        compiledpage.AppendLine("</TABLE></CENTER><BR><BR>")
-
-                        If channel_num_vids > disp_vids_per_channel Then
-                            compiledpage.Append("<CENTER><P>")
-
-                            Dim max_page As Integer = CInt(Math.Ceiling(CDbl(channel_num_vids) / CDbl(disp_vids_per_channel)))
-
-                            compiledpage.AppendLine("<FORM METHOD=""GET"" ACTION=""/channel.cgi"">")
-
-                            If vid_offset <> 0 Then
-                                compiledpage.Append("<LABEL><A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=" & vid_section & "&amp;page=" & CStr(CInt(vid_offset)) & """>&lt; Page précédente</A></LABEL>&nbsp;|&nbsp;")
+                                If (vc Mod 3 = 0) Then compiledpage.AppendLine(" </TR>" & vbCrLf & vbCrLf & "  <TR>")
                             Else
-                                compiledpage.AppendLine("<LABEL>&lt; Page précédente</LABEL>&nbsp;|&nbsp;")
+                                vc += 1
+                                compiledpage.AppendLine("  <TD WIDTH=160 VALIGN=TOP CLASS=""survol"">")
+                                compiledpage.AppendLine("   <!-- Data error: VID_ID.Length=" & vid_identifiers.Length.ToString & " -->")
+                                compiledpage.AppendLine("  </TD>")
+                                If (vc Mod 3 = 0) Then compiledpage.AppendLine(" </TR>" & vbCrLf & vbCrLf & "  <TR>")
                             End If
-
-                            If vid_offset <> max_page - 1 Then
-                                compiledpage.AppendLine("<LABEL><A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=" & vid_section & "&amp;page=" & CStr(CInt(vid_offset + 2)) & """>Page suivante &gt;</A></LABEL>&nbsp;|&nbsp;")
-                            Else
-                                compiledpage.AppendLine("<LABEL>Page suivante &gt;</LABEL>&nbsp;|&nbsp;")
-                            End If
-
-                            compiledpage.AppendLine("<LABEL>Page " & CInt(vid_offset + 1).ToString & " sur " & max_page.ToString & "&nbsp;|&nbsp;Aller à la page: </LABEL>")
-                            compiledpage.AppendLine(" <INPUT NAME=""id"" TYPE=""hidden"" VALUE=""" & arg1 & """ />")
-                            compiledpage.AppendLine(" <INPUT NAME=""section"" TYPE=""hidden"" VALUE=""" & vid_section & """ />")
-                            compiledpage.AppendLine(" <INPUT NAME=""page"" VALUE=""1"" MAXLENGTH=12 SIZE=3 />")
-                            compiledpage.AppendLine(" <INPUT TYPE=""submit"" VALUE=""OK"" CLASS=""red_button"" STYLE=""width: 32px;"" />")
-                            compiledpage.AppendLine("</FORM>")
-
-                            compiledpage.AppendLine("</P></CENTER><BR><BR>")
-                            compiledpage.AppendLine()
                         End If
+                    Next
+
+                    compiledpage.AppendLine("</TABLE></CENTER><BR><BR>")
+
+                    If channel_num_vids > disp_vids_per_channel Then
+                        compiledpage.Append("<CENTER><P>")
+
+                        Dim max_page As Integer = CInt(Math.Ceiling(CDbl(channel_num_vids) / CDbl(disp_vids_per_channel)))
+
+                        compiledpage.AppendLine("<FORM METHOD=""GET"" ACTION=""/channel.cgi"">")
+
+                        If vid_offset <> 0 Then
+                            compiledpage.Append("<LABEL><A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=" & vid_section & "&amp;page=" & CStr(CInt(vid_offset)) & """>&lt; Page précédente</A></LABEL>&nbsp;|&nbsp;")
+                        Else
+                            compiledpage.AppendLine("<LABEL>&lt; Page précédente</LABEL>&nbsp;|&nbsp;")
+                        End If
+
+                        If vid_offset <> max_page - 1 Then
+                            compiledpage.AppendLine("<LABEL><A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=" & vid_section & "&amp;page=" & CStr(CInt(vid_offset + 2)) & """>Page suivante &gt;</A></LABEL>&nbsp;|&nbsp;")
+                        Else
+                            compiledpage.AppendLine("<LABEL>Page suivante &gt;</LABEL>&nbsp;|&nbsp;")
+                        End If
+
+                        compiledpage.AppendLine("<LABEL>Page " & CInt(vid_offset + 1).ToString & " sur " & max_page.ToString & "&nbsp;|&nbsp;Aller à la page: </LABEL>")
+                        compiledpage.AppendLine(" <INPUT NAME=""id"" TYPE=""hidden"" VALUE=""" & arg1 & """ />")
+                        compiledpage.AppendLine(" <INPUT NAME=""section"" TYPE=""hidden"" VALUE=""" & vid_section & """ />")
+                        compiledpage.AppendLine(" <INPUT NAME=""page"" VALUE=""1"" MAXLENGTH=12 SIZE=3 />")
+                        compiledpage.AppendLine(" <INPUT TYPE=""submit"" VALUE=""OK"" CLASS=""red_button"" STYLE=""width: 32px;"" />")
+                        compiledpage.AppendLine("</FORM>")
+
+                        compiledpage.AppendLine("</P></CENTER><BR><BR>")
+                        compiledpage.AppendLine()
                     End If
-
-                    Select Case vid_section
-                        Case "shorts"
-                            patternpage.AppendLine("   <P><B>@" & channel_upid & " - " & GetThousands(channel_followers) & " abonné(s) - " & GetThousands(channel_num_vids) & " short(s)</B></P>")
-                        Case "playlists"
-                            patternpage.AppendLine("   <P><B>@" & channel_upid & " - " & GetThousands(channel_followers) & " abonné(s) - " & GetThousands(f_counter) & " playlist(s)</B></P>")
-                        Case "streams"
-                            patternpage.AppendLine("   <P><B>@" & channel_upid & " - " & GetThousands(channel_followers) & " abonné(s) - " & GetThousands(channel_num_vids) & " vidéo(s) en live</B></P>")
-                        Case Else
-                            patternpage.AppendLine("   <P><B>@" & channel_upid & " - " & GetThousands(channel_followers) & " abonné(s) - " & GetThousands(channel_num_vids) & " vidéo(s)</B></P>")
-                    End Select
-
-                    patternpage.AppendLine("   <P>" & UnicodeJson(channel_desc) & "</P><BR>")
-                    patternpage.AppendLine("  </TD>")
-                    patternpage.AppendLine(" </TR>")
-                    patternpage.AppendLine(" <TR>")
-                    patternpage.Append("  <TD COLSPAN=3><CENTER><H2 CLASS=""black_label""><B>Sections de la chaîne :</B></H1>")
-
-                    Select Case vid_section
-                        Case "videos"
-                            patternpage.AppendLine("<B>VID&Eacute;OS</B> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=shorts"">SHORTS</A> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=playlists"">PLAYLISTS</A> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=streams"">LIVES</A></CENTER></TD>")
-                        Case "shorts"
-                            patternpage.AppendLine("<A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=videos"">VID&Eacute;OS</A> - <B>SHORTS</B> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=playlists"">PLAYLISTS</A> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=streams"">LIVES</A></CENTER></TD>")
-                        Case "playlists"
-                            patternpage.AppendLine("<A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=videos"">VID&Eacute;OS</A> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=shorts"">SHORTS</A> - <B>PLAYLISTS</B> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=streams"">LIVES</A></CENTER></TD>")
-                        Case "streams"
-                            patternpage.AppendLine("<A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=videos"">VID&Eacute;OS</A> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=shorts"">SHORTS</A> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=playlists"">PLAYLISTS</A> - <B>LIVES</B></CENTER></TD>")
-                        Case Else
-                            patternpage.AppendLine("<B>VID&Eacute;OS</B> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=shorts"">SHORTS</A> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=playlists"">PLAYLISTS</A> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=streams"">LIVES</A></CENTER></TD>")
-                    End Select
-
-                    patternpage.AppendLine(" </TR>")
-                    patternpage.AppendLine("</TABLE></CENTER><BR>")
-
-                    'Ajouter ce qui a été trouvé auparavant
-                    patternpage.AppendLine(compiledpage.ToString)
-
-                    patternpage.AppendLine(footer)
-
-                    Dim index_resp As String = "HTTP/" & http_ver & " 200 OK" & vbCrLf &
-                                           "Content-Type: text/html; charset=iso-8859-1" & vbCrLf &
-                                           "Content-Length: " & iso.GetBytes(patternpage.ToString).Length.ToString & vbCrLf &
-                                           "Cache-Control: no-cache, no-store, must-revalidate" & vbCrLf &
-                                           "Pragma: no-cache" & vbCrLf &
-                                           "Expires: 0" & vbCrLf &
-                                           "Connection: close" & vbCrLf &
-                                           "Accept-Ranges: bytes" & vbCrLf & vbCrLf & patternpage.ToString
-
-                    Dim index_data As Byte() = iso.GetBytes(index_resp)
-
-                    Try
-                        stream.Write(index_data, 0, index_data.Length)
-                    Catch ex As Exception
-                        WriteLog("Erreur lors de l'envoi de la réponse au client: " & ex.Message, ConsoleColor.Red)
-                    End Try
-
-                    number_of_channels -= 1
-                    client.Close()
                 End If
-                ElseIf request.StartsWith("GET /playlist.cgi?id=") Then
+
+                Select Case vid_section
+                    Case "shorts"
+                        patternpage.AppendLine("   <P><B>@" & channel_upid & " - " & GetThousands(channel_followers) & " abonné(s) - " & GetThousands(channel_num_vids) & " short(s)</B></P>")
+                    Case "playlists"
+                        patternpage.AppendLine("   <P><B>@" & channel_upid & " - " & GetThousands(channel_followers) & " abonné(s) - " & GetThousands(f_counter) & " playlist(s)</B></P>")
+                    Case "streams"
+                        patternpage.AppendLine("   <P><B>@" & channel_upid & " - " & GetThousands(channel_followers) & " abonné(s) - " & GetThousands(channel_num_vids) & " vidéo(s) en live</B></P>")
+                    Case Else
+                        patternpage.AppendLine("   <P><B>@" & channel_upid & " - " & GetThousands(channel_followers) & " abonné(s) - " & GetThousands(channel_num_vids) & " vidéo(s)</B></P>")
+                End Select
+
+                patternpage.AppendLine("   <P>" & UnicodeJson(channel_desc) & "</P><BR>")
+                patternpage.AppendLine("  </TD>")
+                patternpage.AppendLine(" </TR>")
+                patternpage.AppendLine(" <TR>")
+                patternpage.Append("  <TD COLSPAN=3><CENTER><H2 CLASS=""black_label""><B>Sections de la chaîne :</B></H1>")
+
+                Select Case vid_section
+                    Case "videos"
+                        patternpage.AppendLine("<B>VID&Eacute;OS</B> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=shorts"">SHORTS</A> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=playlists"">PLAYLISTS</A> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=streams"">LIVES</A></CENTER></TD>")
+                    Case "shorts"
+                        patternpage.AppendLine("<A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=videos"">VID&Eacute;OS</A> - <B>SHORTS</B> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=playlists"">PLAYLISTS</A> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=streams"">LIVES</A></CENTER></TD>")
+                    Case "playlists"
+                        patternpage.AppendLine("<A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=videos"">VID&Eacute;OS</A> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=shorts"">SHORTS</A> - <B>PLAYLISTS</B> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=streams"">LIVES</A></CENTER></TD>")
+                    Case "streams"
+                        patternpage.AppendLine("<A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=videos"">VID&Eacute;OS</A> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=shorts"">SHORTS</A> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=playlists"">PLAYLISTS</A> - <B>LIVES</B></CENTER></TD>")
+                    Case Else
+                        patternpage.AppendLine("<B>VID&Eacute;OS</B> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=shorts"">SHORTS</A> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=playlists"">PLAYLISTS</A> - <A HREF=""/channel.cgi?id=" & arg1 & "&amp;section=streams"">LIVES</A></CENTER></TD>")
+                End Select
+
+                patternpage.AppendLine(" </TR>")
+                patternpage.AppendLine("</TABLE></CENTER><BR>")
+
+                'Ajouter ce qui a été trouvé auparavant
+                patternpage.AppendLine(compiledpage.ToString)
+
+                patternpage.AppendLine(footer)
+
+                Dim index_resp As String = "HTTP/" & http_ver & " 200 OK" & vbCrLf &
+                                       "Content-Type: text/html; charset=iso-8859-1" & vbCrLf &
+                                       "Content-Length: " & iso.GetBytes(patternpage.ToString).Length.ToString & vbCrLf &
+                                       "Cache-Control: no-cache, no-store, must-revalidate" & vbCrLf &
+                                       "Pragma: no-cache" & vbCrLf &
+                                       "Expires: 0" & vbCrLf &
+                                       "Connection: close" & vbCrLf &
+                                       "Accept-Ranges: bytes" & vbCrLf & vbCrLf & patternpage.ToString
+
+                Dim index_data As Byte() = iso.GetBytes(index_resp)
+
+                Try
+                    stream.Write(index_data, 0, index_data.Length)
+                Catch ex As Exception
+                    WriteLog("Erreur lors de l'envoi de la réponse au client: " & ex.Message, ConsoleColor.Red)
+                End Try
+
+                number_of_channels -= 1
+                client.Close()
+            End If
+        ElseIf request.StartsWith("GET /playlist.cgi?id=") Then
             'Afficher une playlist *****************************************************************************************************************************************************
             Dim arg1 As String = Nothing
             Dim vid_offset As Integer = 0
@@ -6674,7 +6829,7 @@ Module Program
             End If
 
             patternpage.AppendLine("YouTube est une propriété de Google. Il s'agit d'une plateforme de diffusion de vidéos en direct, ou en différé. Ce projet de proxy n'est pas affilié à Google, ni à YouTube.")
-            patternpage.AppendLine("Ce logiciel a été développé sous Microsoft Visual Basic .NET 2022. Il fait usage des librairies et binaires ffmpeg, et du projet yt-dlp, que l'utilisateur doit intégrer manuellement au dossier (ils ne sont pas livrés par défaut pour éviter des problèmes de droit d'auteur avec leurs créateurs respectifs, et pour des raisons d'espace de stockage utilisé). En revanche, SWFObject est inclus au projet directement, car sous licence MIT. Il est donc libre de le redistribuer, et permet la lecture des vidéos au format Macromedia Flash lorsque l'utilisateur active cette fonctionnalité. Merci à ceux qui l'ont programmé !<BR>Merci aussi à ChatGPT pour ses astuces de programmation. Sans lui, ce projet n'aurait peut-être jamais vu le jour. Je remercie également LeJarb pour le code d'intégration de Real Player, le code d'intégration pour les anciennes versions d'Android, et pour les consoles de salon/portatives de Nintendo et SONY. Il a aussi participé à l'optimisation de l'usage des codecs (en s'aidant de Léo AI). Je le remercie aussi pour ses divers feedbacks, et pour sa participation active dans l'amélioration du projet. Je remercie aussi Val pour ses tests du logiciel sur des configurations réelles, ainsi qu'à tous ceux qui ont aussi testé sur des configurations anciennes, que je les connaisse ou non. Merci également à vous, l'utilisateur, pour avoir utilisé RetroYT, en espérant qu'il fonctionnera parfaitement sur votre configuration, et qu'il vous procurera entière satisfaction dans l'usage du service YouTube depuis d'anciens systèmes. Voici la page de débug du projet, pour consulter les paramètres du client: <A HREF=""/debug.cgi"">Cliquez ici</A>. Une page pour consulter le cache (uniquement disponible pour les adresses IP locales) est également disponible ici: <A HREF=""/cache.cgi"">Cliquez ici</A>.<BR><BR><I>L'auteur.</I><BR><BR>")
+            patternpage.AppendLine("Ce logiciel a été développé sous Microsoft Visual Basic .NET 2022. Il fait usage des librairies et binaires ffmpeg, et du projet yt-dlp, que l'utilisateur doit intégrer manuellement au dossier (ils ne sont pas livrés par défaut pour éviter des problèmes de droit d'auteur avec leurs créateurs respectifs, et pour des raisons d'espace de stockage utilisé). En revanche, SWFObject est inclus au projet directement, car sous licence MIT. Il est donc libre de le redistribuer, et permet la lecture des vidéos au format Macromedia Flash lorsque l'utilisateur active cette fonctionnalité. Merci à ceux qui l'ont programmé !<BR>Merci aussi à ChatGPT pour ses astuces de programmation. Sans lui, ce projet n'aurait peut-être jamais vu le jour. Je remercie également LeJarb pour le code d'intégration de Real Player, le code d'intégration pour les anciennes versions d'Android, et pour les consoles de salon/portatives de Nintendo et SONY. Il a aussi participé à l'optimisation de l'usage des codecs (en s'aidant de Léo AI). Je le remercie aussi pour ses divers feedbacks, et pour sa participation active dans l'amélioration du projet. Je remercie aussi Val pour ses tests du logiciel sur des configurations réelles, ainsi qu'à tous ceux qui ont aussi testé sur des configurations anciennes, que je les connaisse ou non. Les IA Gemini et Claude ont également été utilisées. Merci également à vous, cher utilisateur, pour avoir utilisé RetroYT, en espérant qu'il fonctionnera parfaitement sur votre configuration, et qu'il vous procurera entière satisfaction dans l'usage du service YouTube depuis d'anciens systèmes. Voici la page de débug du projet, pour consulter les paramètres du client: <A HREF=""/debug.cgi"">Cliquez ici</A>. Une page pour consulter le cache (uniquement disponible pour les adresses IP locales) est également disponible ici: <A HREF=""/cache.cgi"">Cliquez ici</A>.<BR><BR><I>L'auteur.</I><BR><BR>")
             patternpage.AppendLine()
             patternpage.AppendLine("<A HREF=""/feed"">Cliquez ici pour retourner à l'index</A><BR><BR>")
             patternpage.AppendLine("</DIV></CENTER><DIV CLASS=bodysep></DIV>" & footer)
@@ -6764,7 +6919,7 @@ Module Program
             patternpage.AppendLine(" <TR><TD>new_msvideo1</TD><TD>Choix du format AVI (Microsoft), codec vidéo MSVideo1, codec audio PCM. Force le 16/9.</TD></TR>")
             patternpage.AppendLine(" <TR><TD>avi_cinepak</TD><TD>Choix du format AVI (Microsoft), codec vidéo Cinepak, codec audio PCM. Lent à encoder. 4/3 uniquement.</TD></TR>")
             patternpage.AppendLine(" <TR><TD>avi_mjpeg</TD><TD>Choix du format AVI (Microsoft), codec vidéo MJPEG, codec audio PCM. Un format ancien un peu lourd, mais très compatible.</TD></TR>")
-            patternpage.AppendLine(" <TR><TD>avi_yuv</TD><TD>Choix du format AVI (Microsoft), vidéo en YUV, codec audio PCM. Format très brut et très lourd, il est vivement recommandé de ne pas dépasser quelques minutes de lecture.</TD></TR>")
+            patternpage.AppendLine(" <TR><TD>avi_yuv</TD><TD>Choix du format AVI (Microsoft), vidéo en RGB24, codec audio PCM. Format très brut et très lourd, il est vivement recommandé de ne pas dépasser quelques minutes de lecture. Le tag spécifie YUV, car RetroYT exploitait ce format, mais il a été changé pour du RGB24.</TD></TR>")
             patternpage.AppendLine(" <TR><TD>mp4</TD><TD>Choix du format MP4, codec vidéo H.264, codec audio AAC. Compatible avec tous les systèmes à partir du début des années 2000.</TD></TR>")
             patternpage.AppendLine(" <TR><TD>legacy_mp4</TD><TD>Choix du format MP4, codec vidéo H.264, codec audio AAC. Celui-ci est adapté pour les vieux lecteurs (comme celui sous Android 2.2).</TD></TR>")
             patternpage.AppendLine(" <TR><TD>wmv1</TD><TD>Choix du format WMV, codec vidéo WMV1, codec audio WMAv1. Conseillé pour Windows 95, 98, NT avec les codecs installés.</TD></TR>")
@@ -6938,8 +7093,8 @@ Module Program
                 client.Close()
             End If
         ElseIf request.StartsWith("GET /i/") Then
-            'Obtenir une image (remplacement de /thumbnail, /avatar, /banner, /getpic.cgi et /getpic.
-            '/i/ rassemble les miniatures converties ou non-converties
+            'Obtenir une image (remplacement de /thumbnail, /avatar, /banner, /getpic.cgi et /getpic).
+            '/i/ rassemble les miniatures converties, avec réduction de la résolution et affichage d'un compteur (pour la durée de la vidéo).
             request = request.Replace("\\", "\")
             request = request.Replace("\/", "/")
             request = request.Replace("../", String.Empty) 'Retirer les tentatives de consulter ce qui se situe dans le dossier parent
@@ -6992,6 +7147,7 @@ Module Program
             Else
                 sent_res &= "Content-Type: image/jpeg" & vbCrLf
                 sent_res &= "Connection: close" & vbCrLf
+                sent_res &= "Accept-Ranges: bytes" & vbCrLf
                 sent_res &= "Cache-Control: max-age=86400" & vbCrLf
                 sent_res &= "Content-Length: " & FileLen(CurDir() & "\thumbs\" & arg).ToString & vbCrLf & vbCrLf
                 sent_data = iso.GetBytes(sent_res)
@@ -7005,6 +7161,95 @@ Module Program
                 End Try
 
                 fs = New System.IO.FileStream(CurDir() & "\thumbs\" & arg, IO.FileMode.Open, IO.FileAccess.Read)
+
+                Do
+                    resread = fs.Read(resBuffer, 0, resBuffer.Length)
+                    If resread = 0 Then Exit Do
+
+                    Try
+                        stream.Write(resBuffer, 0, resread)
+                    Catch ex As Exception
+                        WriteLog("Erreur lors de l'envoi du fichier au client: " & ex.Message, ConsoleColor.Red)
+                        fs.Close()
+                        client.Close()
+                        Exit Sub
+                    End Try
+                Loop
+
+                WriteLog("Miniature '" & arg & "' envoyée au client avec succès.", ConsoleColor.Green)
+                fs.Close()
+            End If
+
+            client.Close()
+        ElseIf request.StartsWith("GET /o/") Then
+            'Obtenir une image (remplacement de /thumbnail, /avatar, /banner, /getpic.cgi et /getpic).
+            '/o/ rassemble les miniatures non-converties (dites "originales")
+            request = request.Replace("\\", "\")
+            request = request.Replace("\/", "/")
+            request = request.Replace("../", String.Empty) 'Retirer les tentatives de consulter ce qui se situe dans le dossier parent
+            request = request.Replace("./", String.Empty)
+            request = request.Replace("/.", String.Empty)
+            request = request.Replace("/..", String.Empty)
+            request = request.Replace("..\", String.Empty)
+            request = request.Replace(".\", String.Empty)
+            request = request.Replace("\.", String.Empty)
+            request = request.Replace("\..", String.Empty)
+
+            For i As Integer = 0 To &H1F
+                request = request.Replace(Chr(i), String.Empty)
+            Next
+
+            Dim arg As String = Split(request)(1)
+            Dim fs As System.IO.FileStream = Nothing
+            Dim resBuffer(8191) As Byte
+            Dim resread As Integer = 0
+            Dim sent_data As Byte()
+            Dim sent_res As String = "HTTP/" & http_ver & " 200 OK" & vbCrLf
+
+            arg = arg.Remove(0, 3)
+
+            If arg.Length <> 12 Or arg.EndsWith(".jpg") = False Or arg.Contains(".") = False Then
+                Dim notfound_data As Byte() = GetHTTPBytes(404, "<TITLE>RetroYT - Erreur</TITLE><H1>Erreur 404 - Ressource introuvable</H1>" & vbCrLf & "<P>La miniature originale '<I>/" & EscapeHtml(arg) & "</I>' n'a pas été trouvée sur ce serveur.<BR><BR>" & vbCrLf & "Cliquez <A HREF=""/feed"">ici</A> pour retourner à la page d'index.</P>" & vbCrLf)
+
+                Try
+                    stream.Write(notfound_data, 0, notfound_data.Length)
+                Catch ex As Exception
+                    WriteLog("Erreur lors de l'envoi de la réponse au client: " & ex.Message, ConsoleColor.Red)
+                    client.Close()
+                    Exit Sub
+                End Try
+
+                client.Close()
+                Exit Sub
+            End If
+
+            If Not IO.File.Exists(CurDir() & "\tmp_pic\" & arg) Then
+                Dim notfound_data As Byte() = GetHTTPBytes(404, "<TITLE>RetroYT - Erreur</TITLE><H1>Erreur 404 - Ressource introuvable</H1>" & vbCrLf & "<P>La miniature originale '<I>/" & EscapeHtml(arg) & "</I>' n'a pas été trouvée sur ce serveur.<BR><BR>" & vbCrLf & "Cliquez <A HREF=""/feed"">ici</A> pour retourner à la page d'index.</P>" & vbCrLf)
+
+                Try
+                    stream.Write(notfound_data, 0, notfound_data.Length)
+                Catch ex As Exception
+                    WriteLog("Erreur lors de l'envoi de la réponse au client: " & ex.Message, ConsoleColor.Red)
+                    client.Close()
+                    Exit Sub
+                End Try
+            Else
+                sent_res &= "Content-Type: image/jpeg" & vbCrLf
+                sent_res &= "Connection: close" & vbCrLf
+                sent_res &= "Accept-Ranges: bytes" & vbCrLf
+                sent_res &= "Cache-Control: max-age=86400" & vbCrLf
+                sent_res &= "Content-Length: " & FileLen(CurDir() & "\tmp_pic\" & arg).ToString & vbCrLf & vbCrLf
+                sent_data = iso.GetBytes(sent_res)
+
+                Try
+                    stream.Write(sent_data, 0, sent_data.Length)
+                Catch ex As Exception
+                    WriteLog("Erreur lors de l'envoi de la réponse au client: " & ex.Message, ConsoleColor.Red)
+                    client.Close()
+                    Exit Sub
+                End Try
+
+                fs = New System.IO.FileStream(CurDir() & "\tmp_pic\" & arg, IO.FileMode.Open, IO.FileAccess.Read)
 
                 Do
                     resread = fs.Read(resBuffer, 0, resBuffer.Length)
@@ -7387,6 +7632,7 @@ Module Program
                     Case "picplay.jpg", "picshort.jpg", "nopic.jpg", "noavat.jpg"
                         sent_res &= "Content-Type: image/jpeg" & vbCrLf
                         sent_res &= "Connection: close" & vbCrLf
+                        sent_res &= "Accept-Ranges: bytes" & vbCrLf
                         sent_res &= "Cache-Control: max-age=86400" & vbCrLf
                         sent_res &= "Content-Length: " & FileLen(CurDir() & "\resfiles\" & arg_o).ToString & vbCrLf & vbCrLf
                         sent_data = iso.GetBytes(sent_res)
@@ -7589,7 +7835,6 @@ Module Program
                             Case "aqua"
                                 sent_css &= " color: #1f38a0;" & vbCrLf
                             Case "monochrome"
-                                'sent_css &= " color: #606060;" & vbCrLf
                                 sent_css &= " color: #000000;" & vbCrLf
                             Case "mint"
                                 sent_css &= " color: #358832;" & vbCrLf
@@ -7708,7 +7953,6 @@ Module Program
                         sent_css &= " text-align: center;" & vbCrLf
                         sent_css &= " background-color: black;" & vbCrLf
                         sent_css &= " color: white;" & vbCrLf
-                        'sent_css &= " color: black;" & vbCrLf
                         sent_css &= " padding: 8px 8px 8px 8px;" & vbCrLf
                         sent_css &= " border-radius: 4px;" & vbCrLf
                         sent_css &= " width: 584px;" & vbCrLf
@@ -7724,7 +7968,7 @@ Module Program
                         sent_res &= "Content-Type: text/css" & vbCrLf
                         sent_res &= "Connection: close" & vbCrLf
                         sent_res &= "Content-Length: " & iso.GetBytes(sent_css).Length.ToString & vbCrLf & vbCrLf
-                        sent_data = iso.GetBytes(sent_css)
+                        sent_data = iso.GetBytes(sent_res & sent_css)
 
                         Try
                             stream.Write(sent_data, 0, sent_data.Length)
@@ -7772,7 +8016,7 @@ Module Program
                                 sent_page &= "Conteneur AVI (Microsoft), codec vidéo: MS MPEG4v2 (500KBPS de bitrate), codec audio: MP3 (128KBPS)"
                             Case "avi_yuv"
                                 'Format AVI YUV (sans codec) avec PCM
-                                sent_page &= "Conteneur AVI (Microsoft), vidéo YUV (YUY2), audio PCM (1 canal mono @ 44,1KHz, 16-bits signés, little endian)"
+                                sent_page &= "Conteneur AVI (Microsoft), vidéo RGB24, audio PCM (1 canal mono @ 44,1KHz, 16-bits signés, little endian)"
                             Case "wmv2"
                                 'Format WMV, très utilisé sous Windows, depuis Windows 98. Codec WMV2 et WMAv2
                                 sent_page &= "Conteneur WMV (Microsoft), codec vidéo: WMV2 (800KBPS de bitrate), codec audio: WMAv2 (128KBPS)"
@@ -8030,7 +8274,7 @@ Module Program
 
                         WriteLog("Ressource demandée introuvable: " & arg_o, , client)
 
-                        Dim notfound_data As Byte() = GetHTTPBytes(404, "<TITLE>RetroYT - Erreur</TITLE><H1>Erreur 404 - Ressource introuvable</H1>" & vbCrLf & "<P>Le fichier '<I>/" & arg_o & "</I>' n'a pas été trouvé sur ce serveur.<BR><BR>" & vbCrLf & "Cliquez <A HREF=""/feed"">ici</A> pour retourner à la page d'index.</P>" & vbCrLf)
+                        Dim notfound_data As Byte() = GetHTTPBytes(404, "<TITLE>RetroYT - Erreur</TITLE><H1>Erreur 404 - Ressource introuvable</H1>" & vbCrLf & "<P>Le fichier '<I>/" & EscapeHtml(arg_o) & "</I>' n'a pas été trouvé sur ce serveur.<BR><BR>" & vbCrLf & "Cliquez <A HREF=""/feed"">ici</A> pour retourner à la page d'index.</P>" & vbCrLf)
 
                         Try
                             stream.Write(notfound_data, 0, notfound_data.Length)
