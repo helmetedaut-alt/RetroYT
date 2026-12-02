@@ -12,7 +12,7 @@ Imports System.Text.RegularExpressions
 
 Module Program
 
-    'Projet RetroYT 1.0 R3 Finale codé par Monokeros en 2026
+    'Projet RetroYT 1.0 Finale codé par Monokeros en 2026
     'Tous droits réservés. Licence freeware/open source.
 
     Public port As Integer = 80 'Port à écouter pour créer le serveur
@@ -2663,20 +2663,20 @@ Module Program
                                 If vt = RequestVideoType.ShortVideo Then
                                     WriteLog("Résolution 256p @ " & num_frame_rate.ToString & " utilisée.")
                                     'Une seule résolution, la seule réellement compatible 9:16 et qui soit multiple de 16, la plus "époque", les autres résolutions trouvées déformaient le ratio.
-                                    op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=144:256 -c:v rv10 -b:v 256k -maxrate 320k -bufsize 512k -c:a ac3 -r " & num_frame_rate.ToString & " -b:a 128k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
+                                    op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=144:256 -c:v rv10 -b:v 256k -maxrate 320k -bufsize 512k -c:a ac3 -r " & num_frame_rate.ToString & " -b:a 192k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                                 Else
                                     If num_used_resolution <= 120 Then
                                         WriteLog("Résolution 128p @ " & num_frame_rate.ToString & " utilisée.")
-                                        op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=160:128 -c:a ac3 -r " & num_frame_rate.ToString & " -c:v rv10 -b:v 100k -maxrate 140k -bufsize 280k -b:a 128k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
+                                        op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=160:128 -c:a ac3 -r " & num_frame_rate.ToString & " -c:v rv10 -b:v 100k -maxrate 140k -bufsize 280k -b:a 192k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                                     ElseIf num_used_resolution = 144 Then
                                         WriteLog("Résolution 144p @ " & num_frame_rate.ToString & " utilisée.")
-                                        op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=256:144 -c:a ac3 -r " & num_frame_rate.ToString & " -c:v rv10 -b:v 130k -maxrate 180k -bufsize 360k -b:a 128k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
+                                        op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=256:144 -c:a ac3 -r " & num_frame_rate.ToString & " -c:v rv10 -b:v 130k -maxrate 180k -bufsize 360k -b:a 192k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                                     ElseIf num_used_resolution = 240 Then
                                         WriteLog("Résolution 240p @ " & num_frame_rate.ToString & " utilisée.")
-                                        op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=320:240 -c:a ac3 -r " & num_frame_rate.ToString & " -c:v rv10 -b:v 256k -maxrate 320k -bufsize 512k -b:a 128k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
+                                        op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=320:240 -c:a ac3 -r " & num_frame_rate.ToString & " -c:v rv10 -b:v 256k -maxrate 320k -bufsize 512k -b:a 192k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                                     Else
                                         WriteLog("Résolution 360p @ " & num_frame_rate.ToString & " utilisée.")
-                                        op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=480:360 -c:a ac3 -r " & num_frame_rate.ToString & " -c:v rv10 -b:v 400k -maxrate 500k -bufsize 800k -b:a 128k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
+                                        op_conv_video = LaunchProcess("-i """ & destfile & """ -vf scale=480:360 -c:a ac3 -r " & num_frame_rate.ToString & " -c:v rv10 -b:v 400k -maxrate 500k -bufsize 800k -b:a 192k -ar 44100 """ & output_path & """", "ffmpeg.exe", lock_file_output, last_view)
                                     End If
                                 End If
                             Case "3gp"
