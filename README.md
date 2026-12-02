@@ -17,7 +17,7 @@ Une connexion Internet est nécessaire pour récupérer les vidéos YouTube. FFM
  * Un second codec MSVideo1, mais avec le 16/9 forcé. Utilisez-le si votre lecteur prend en charge ce codec en 16/9.
  * AVI (Codec vidéo Cinepak et audio PCM) qui est un codec extrêmement lent à encoder, mais plutôt léger à lire et en taille de fichiers. Le mode 16/9 n'est pas disponible en ce mode pour garantir une compatibilité étendue.
  * AVI (Codec vidéo Xvid et audio MP3), qui est un codec phare des années 2000. Il supporte jusqu'à du 1080p, est assez léger, et est compatible avec des systèmes assez anciens comme Windows XP.
- * AVI (YUV, PCM) est très très lourd, et peut ne pas être lu sous tous les lecteurs. Uniquement implémenté à titre expérimental. NE PAS TENTER DE LIRE DES VIDEOS DE PLUS DE QUELQUES MINUTES. Le 16/9 est désactivé sur ce codec.
+ * AVI (BGR24, PCM) est très lourd, car c'est un format sans codec. Uniquement implémenté à titre expérimental. NE PAS TENTER DE LIRE DES VIDEOS DE PLUS DE QUELQUES MINUTES. Le 16/9 est désactivé sur ce codec.
  * AVI (Codec vidéo MJPEG, audio PCM) est universel et très facile à encoder/décoder, mais peut produire des vidéos assez lourdes.
  * MP4 (Codec vidéo H.264, audio AAC), pour les navigateurs déjà compatibles HTML5 mais incompatibles avec le YouTube moderne. Format très répandu, mais ne fonctionnera probablement pas sous d'anciens systèmes.
  * MP4 Legacy (Codec vidéo H.264, audio AAC), le même mais encore plus compatible avec les anciens systèmes, y compris Android dans ses premières versions.
@@ -30,7 +30,7 @@ Une connexion Internet est nécessaire pour récupérer les vidéos YouTube. FFM
  * Apple QuickTime (Extension MOV, codec vidéo MPEG-4, audio MP2), assez compatible avec MacOS.
  * Apple QuickTime (Extension MOV, codec vidéo RPZA, audio PCM), très compatible avec les MacOS des années 90.
  * Apple QuickTime (Extension MOV, codec vidéo MJPEG, audio PCM)
- * RealMedia (Codec vidéo RV10, audio AC3) est utile pour Windows 3.11, ou Windows NT 3.51, par exemple
+ * RealMedia (Codec vidéo RV10, audio AC3) est utile pour Windows 3.11, ou Windows NT 3.51, par exemple.
  * 3GP (Codec vidéo H.263, audio AMR Narrow Band) pour les anciens téléphones mobiles
  * FLV (Vidéo flash, avec un codec vidéo Sorenson Spark, audio MP3), format emblématique des débuts de YouTube, compatibilité transversale.
 
@@ -79,7 +79,7 @@ Trois nouvelles tailles de lecteurs intégrés dans les pages Web ont été ajou
 En pratique, la configuration minimale conseillée pour la lecture dans le navigateur est la suivante:
 * Ecran VGA en 800x600 en 16-bits de couleurs
 * Microsoft Windows 3.11, Microsoft Windows 95
-* Microsoft Internet Explorer 3.0
+* Microsoft Internet Explorer 3.0 ou plus
 * Windows Media Player 6.4 ou ActiveMovie
 * Flash Player 7
 * 64Mo de RAM
@@ -112,7 +112,7 @@ Pour naviguer sur une playlist, vous pouvez naviguer d'abord sur une chaîne ave
 
 Ceci mènera vers playlist.cgi?id=PLxxxxxx. Vous pouvez également ajouter manuellement l'identifiant au bout de l'URL.
 
-Ce logiciel est livré sans garantie. Il a été codé par Monokeros, et aidé par LeJarb. Plusieurs IA ont été utilisées pour aider à peaufiner le code, trouver de la documentation rare, ou créer certains blocs d'instructions: ChatGPT (surtout), Gemini, Léo et Claude.
+Ce logiciel est livré sans garantie. Il a été codé par Monokeros, et aidé par LeJarb. Merci à Val pour ses retours sur les bêta-tests. Plusieurs IA ont été utilisées pour aider à peaufiner le code, trouver de la documentation rare, ou créer certains blocs d'instructions: ChatGPT (surtout), Gemini, Léo et Claude.
 
 En espérant qu'il vous procurera entière satisfaction.
 
