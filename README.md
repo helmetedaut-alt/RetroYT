@@ -13,8 +13,7 @@ Exemple: YTSrv 8080
 
 Une connexion Internet est nécessaire pour récupérer les vidéos YouTube. FFMPEG sera utilisé pour les convertir dans l'un des formats suivants, lisibles sous certaines configurations, selon le contexte, au choix:
  * AVI (Codec vidéo MPEG-4 et audio MP3), un format assez transversal parmi les Windows anciens et nouveaux.
- * AVI (Codec vidéo MSVideo1 et audio PCM) pour les systèmes comme Windows 3.11 / NT 4.0 / 95. Dans l'absolu, il est compatible avec tous les Windows. Format assez fiable, et plutôt léger. Force le 4/3.
- * Un second codec MSVideo1, mais avec le 16/9 forcé. Utilisez-le si votre lecteur prend en charge ce codec en 16/9.
+ * AVI (Codec vidéo MSVideo1 et audio PCM) pour les systèmes comme Windows 3.11 / NT 4.0 / 95. Dans l'absolu, il est compatible avec tous les Windows. Format assez fiable, et plutôt léger.
  * AVI (Codec vidéo Cinepak et audio PCM) qui est un codec extrêmement lent à encoder, mais plutôt léger à lire et en taille de fichiers. Le mode 16/9 n'est pas disponible en ce mode pour garantir une compatibilité étendue.
  * AVI (Codec vidéo Xvid et audio MP3), qui est un codec phare des années 2000. Il supporte jusqu'à du 1080p, est assez léger, et est compatible avec des systèmes assez anciens comme Windows XP.
  * AVI (BGR24, PCM) est très lourd, car c'est un format sans codec. Uniquement implémenté à titre expérimental. NE PAS TENTER DE LIRE DES VIDEOS DE PLUS DE QUELQUES MINUTES. Le 16/9 est désactivé sur ce codec.
@@ -31,11 +30,14 @@ Une connexion Internet est nécessaire pour récupérer les vidéos YouTube. FFM
  * Apple QuickTime (Extension MOV, codec vidéo RPZA, audio PCM), très compatible avec les MacOS des années 90.
  * Apple QuickTime (Extension MOV, codec vidéo MJPEG, audio PCM)
  * RealMedia (Codec vidéo RV10, audio AC3) est utile pour Windows 3.11, ou Windows NT 3.51, par exemple.
- * 3GP (Codec vidéo H.263, audio AMR Narrow Band) pour les anciens téléphones mobiles
+ * 3GP (Codec vidéo H.263, audio AMR Narrow Band) pour les anciens téléphones mobiles.
  * FLV (Vidéo flash, avec un codec vidéo Sorenson Spark, audio MP3), format emblématique des débuts de YouTube, compatibilité transversale.
+ * WEBM (codec vidéo VP8, audio Vorbis) est un codec créé par On2 et lancé par Google. Il fonctionne très bien sous les navigateurs publiés après 2010.
 
 On peut utiliser les technologies suivantes pour intégrer les vidéos:
 * Balise embed (Intégration générique)
+* Balise img dynsrc (Intégration via la balise du même nom, pour intégrer une vidéo sous Internet Explorer 2.0 et plus)
+* Lecteur Media Player for Windows (OLE 16/32-bits, peut marcher sous Windows 3.11)
 * Lecteur Windows Media 6.4 (via ActiveX)
 * Lecteur Windows Media 7.0 et plus (via ActiveX)
 * Lecteur Apple QuickTime (via ActiveX)
@@ -79,15 +81,15 @@ Trois nouvelles tailles de lecteurs intégrés dans les pages Web ont été ajou
 En pratique, la configuration minimale conseillée pour la lecture dans le navigateur est la suivante:
 * Ecran VGA en 800x600 en 16-bits de couleurs
 * Microsoft Windows 3.11, Microsoft Windows 95
-* Microsoft Internet Explorer 3.0 ou plus
+* Microsoft Internet Explorer 3.0 ou plus (Voire IE 2.0 avec DYNSRC activé sous Windows 95)
 * Windows Media Player 6.4 ou ActiveMovie
 * Flash Player 7
 * 64Mo de RAM
 * 4Mo de VRAM
 * Quelques centaines de Mo d'espace disque, j'imagine?
-* Processeur Intel Pentium I ou équivalents
+* Processeur Intel Pentium ou équivalents
 
-Il est possible de naviguer sur le site avec Internet Explorer 1.0 et 2.0 mais l'intégration OLE n'est pas disponible, donc le lecteur n'apparaîtra à priori pas dans la page Web.
+Il est possible de naviguer sur le site avec Internet Explorer 1.0 mais l'intégration OLE n'est pas disponible, donc le lecteur n'apparaîtra à priori pas dans la page Web.
 J'ai déjà eu des feedbacks sur le fait que Flash Player 7 fonctionne, et qu'on peut lire aussi des vidéos de façon intégrée sous Windows 3.11, via Real Player.
 Pareil pour le projet Arachne, il semble que son usage est possible, et que la lecture soit disponible sur un lecteur MS-DOS externe, mais je n'ai eu qu'un seul feedback là-dessus.
 Lire sous de vieilles versions de MacOS est faisable. Pareil sous BeOS, OS/2 Warp, et Linux. Cela est faisable également, selon des témoignages et mes propres expériences.
@@ -104,6 +106,8 @@ La version 9.0 apporte les volets droits pour les listes de lecture, implémente
 
 Après moult révisions, la finale 1.0 R3 est sortie le 1er décembre 2026. Elle corrige quelques derniers bugs rencontrés lors d'usages normaux, ou sous certaines configurations un peu désuètes, qui rendaient certaines fonctionnalités inutilisables, comme sous Internet Explorer 3.0 sous Windows 3.11. Cette version corrige des défauts d'affichage dûs à des erreurs dans le code HTML, remplace /getpic.cgi par un système de miniatures (stockées sur /i/XXXXXXXX.JPG) qui permet de distribuer des miniatures de façon statique, sans communiquer des tonnes de paramètres au CGI. D'autres bugs de fonctionnement (erreur dans le codec RM, problème d'échantillonnage audio, variables globales pouvant entrer en collision entre les clients, erreurs off by one dans le comptage des vidéos, et des variables pouvant créer des dépassements de capacité). Le codec MSVideo1 est le seul "vieux" codec à intégrer désormais le 16/9, mais il faut l'activer manuellement dans les paramètres. La navigation dans les shorts a été révisée aussi. Les miniatures dans le lecteur sont plus visibles. Le codec YUV a été changé vers le BGR24. Le bitrate est plus adapté aux codecs.
 
+La version 1.1 corrige définitivement les problèmes liés au codec RM, tout en ajoutant le codec VP8. On peut également activer le mode 4/3 forcé pour rendre compatible avec d'anciens lecteurs qui ne supportent pas le 16:9. Les shorts ont été corrigés, maintenant, la miniature est visible verticalement. ImageTool, programmé par mes soins, a été droppé pour générer les miniatures via FFMPEG lui-même. Plus de temps d'attente interminable à chaque démarrage du serveur, grâce à un feed généré. Le débogueur a été révisé, et les valeurs des codecs + affichage sont plus propres. Toutes les vidéos sont désormais limitées à 3 heures de durée, et 2Go via FFMPEG lui-même, en plus d'une vérification côté serveur. La durée de la vidéo est ajoutée entre crochets dans le titre de la vidéo. Les émojis ont été mis à jour. Et bien d'autres choses encore...
+
 Une page de débug est disponible en naviguant sur http://serveur/debug.cgi.
 
 Une page pour consulter les vidéos en cache est disponible sur http://serveur/cache.cgi mais seules les IP locales peuvent y accéder, pour des raisons de confidentialité.
@@ -111,6 +115,8 @@ Une page pour consulter les vidéos en cache est disponible sur http://serveur/c
 Pour naviguer sur une playlist, vous pouvez naviguer d'abord sur une chaîne avec channel.cgi?id=UCxxxxx, puis parmi les trois sections (vidéos, shorts, et playlists), veuillez cliquer sur playlists.
 
 Ceci mènera vers playlist.cgi?id=PLxxxxxx. Vous pouvez également ajouter manuellement l'identifiant au bout de l'URL.
+
+clean.bat nettoie le cache, et ie_fix.reg permet de reporter les erreurs de timeout sous Internet Explorer à 30 minutes (pour les très anciennes versions, et les très anciens Windows). Aussi conseillerais-je de ne mettre que 9 vidéos par flux pour les anciens navigateurs.
 
 Ce logiciel est livré sans garantie. Il a été codé par Monokeros, et aidé par LeJarb. Merci à Val pour ses retours sur les bêta-tests. Plusieurs IA ont été utilisées pour aider à peaufiner le code, trouver de la documentation rare, ou créer certains blocs d'instructions: ChatGPT (surtout), Gemini, Léo et Claude.
 
