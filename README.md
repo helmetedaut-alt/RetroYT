@@ -16,7 +16,9 @@ Une connexion Internet est nécessaire pour récupérer les vidéos YouTube. FFM
  * AVI (Codec vidéo MSVideo1 et audio PCM) pour les systèmes comme Windows 3.11 / NT 4.0 / 95. Dans l'absolu, il est compatible avec tous les Windows. Format assez fiable, et plutôt léger.
  * AVI (Codec vidéo Cinepak et audio PCM) qui est un codec extrêmement lent à encoder, mais plutôt léger à lire et en taille de fichiers. Le mode 16/9 n'est pas disponible en ce mode pour garantir une compatibilité étendue.
  * AVI (Codec vidéo Xvid et audio MP3), qui est un codec phare des années 2000. Il supporte jusqu'à du 1080p, est assez léger, et est compatible avec des systèmes assez anciens comme Windows XP.
- * AVI (BGR24, PCM) est très lourd, car c'est un format sans codec. Uniquement implémenté à titre expérimental. NE PAS TENTER DE LIRE DES VIDEOS DE PLUS DE QUELQUES MINUTES. Le 16/9 est désactivé sur ce codec.
+ * AVI (BGR24, PCM) est très lourd, car c'est un format sans codec. Uniquement implémenté à titre expérimental. NE PAS TENTER DE LIRE DES VIDEOS DE PLUS DE QUELQUES MINUTES.
+ * AVI (BI_RGB 8-bits, PCM) est un format très lourd aussi. Sa résolution a été forcée sur le 320x200 @ 15 FPS, afin que le fichier fût lisible sous MS-DOS par exemple. La palette est en 256 couleurs diffusées, aisément compatible avec le mode 13h de MS-DOS, et les lecteurs de son époque. Cela dit, il reste compatible avec tous les lecteurs modernes aussi, mais les formats modernes sont plus intéressants (plus de couleurs, résolution supérieure, poids des fichiers inférieur et FPS supérieur).
+ * AVI (BI_RLE8, PCM) est un format développé par Microsoft (RLE signifiant "Run-Length Encoding") pour créer des images ou vidéos compressées, en 16 ou 256 couleurs. Son algorithme de compression est souvent inefficace sur les vidéos modernes, où les mouvements sont fréquents. Aussi, ce format exige un tramage intelligent pour afficher suffisamment de couleurs à l'écran, en dépit de sa limitation à 256 couleurs. Le codec MSVideo1, toujours par Microsoft, est plus efficace et supporte plus de couleurs. Cela dit, si votre Windows est en mode 256 couleurs, ce codec peut vous permettre de ne pas avoir des pets de couleurs, ou un tramage pauvre.
  * AVI (Codec vidéo MJPEG, audio PCM) est universel et très facile à encoder/décoder, mais peut produire des vidéos assez lourdes.
  * MP4 (Codec vidéo H.264, audio AAC), pour les navigateurs déjà compatibles HTML5 mais incompatibles avec le YouTube moderne. Format très répandu, mais ne fonctionnera probablement pas sous d'anciens systèmes.
  * MP4 Legacy (Codec vidéo H.264, audio AAC), le même mais encore plus compatible avec les anciens systèmes, y compris Android dans ses premières versions.
@@ -79,9 +81,9 @@ Je conseille donc de laisser la taille du lecteur en 640x480 pour la plupart des
 Trois nouvelles tailles de lecteurs intégrés dans les pages Web ont été ajoutées dans la Bêta 7.0: 800x600, 1024x768, et 1600x1200.
 
 En pratique, la configuration minimale conseillée pour la lecture dans le navigateur est la suivante:
-* Ecran VGA en 800x600 en 16-bits de couleurs
+* Ecran Super VGA en 800x600 pixels et 256 couleurs
 * Microsoft Windows 3.11, Microsoft Windows 95
-* Microsoft Internet Explorer 3.0 ou plus (Voire IE 2.0 avec DYNSRC activé sous Windows 95)
+* Microsoft Internet Explorer 2.0 ou plus
 * Windows Media Player 6.4 ou ActiveMovie
 * Flash Player 7
 * 64Mo de RAM
@@ -90,9 +92,11 @@ En pratique, la configuration minimale conseillée pour la lecture dans le navig
 * Processeur Intel Pentium ou équivalents
 
 Il est possible de naviguer sur le site avec Internet Explorer 1.0 mais l'intégration OLE n'est pas disponible, donc le lecteur n'apparaîtra à priori pas dans la page Web.
+Naviguer avec NCSA Mosaic est possible, mais il n'y a pas d'intégration non plus. En revanche, les Application Helpers vous permettront de lire le flux dans un lecteur externe.
 J'ai déjà eu des feedbacks sur le fait que Flash Player 7 fonctionne, et qu'on peut lire aussi des vidéos de façon intégrée sous Windows 3.11, via Real Player.
 Pareil pour le projet Arachne, il semble que son usage est possible, et que la lecture soit disponible sur un lecteur MS-DOS externe, mais je n'ai eu qu'un seul feedback là-dessus.
-Lire sous de vieilles versions de MacOS est faisable. Pareil sous BeOS, OS/2 Warp, et Linux. Cela est faisable également, selon des témoignages et mes propres expériences.
+Lire sous de vieilles versions de MacOS est faisable. Pareil sous BeOS, OS/2 Warp, et les distributions Linux. Cela est faisable également, selon des témoignages et mes propres expériences.
+Android et les consoles connectées sont compatibles, cela dit, il faut activer une configuration spéciale (le lecteur HTML5 alternatif, et le MP4 Legacy).
 
 La version 3.x ajoute à nouveau des fonctions de streaming direct via VLC, par exemple (http://serveur/stream?v=identifiant) pour lire depuis VLC sans interface Web. Il existe aussi une fonction de recherche immédiate, avec lecture de la première vidéo trouvée (http://serveur/lucky?q=motclef). Cela permet de lire une vidéo YouTube depuis un lecteur VLC sans connaître l'identifiant, ni faire usage de portail Web, mais en choisissant une vidéo avec un mot-clef précis.
 
@@ -107,6 +111,8 @@ La version 9.0 apporte les volets droits pour les listes de lecture, implémente
 Après moult révisions, la finale 1.0 R3 est sortie le 1er décembre 2026. Elle corrige quelques derniers bugs rencontrés lors d'usages normaux, ou sous certaines configurations un peu désuètes, qui rendaient certaines fonctionnalités inutilisables, comme sous Internet Explorer 3.0 sous Windows 3.11. Cette version corrige des défauts d'affichage dûs à des erreurs dans le code HTML, remplace /getpic.cgi par un système de miniatures (stockées sur /i/XXXXXXXX.JPG) qui permet de distribuer des miniatures de façon statique, sans communiquer des tonnes de paramètres au CGI. D'autres bugs de fonctionnement (erreur dans le codec RM, problème d'échantillonnage audio, variables globales pouvant entrer en collision entre les clients, erreurs off by one dans le comptage des vidéos, et des variables pouvant créer des dépassements de capacité). Le codec MSVideo1 est le seul "vieux" codec à intégrer désormais le 16/9, mais il faut l'activer manuellement dans les paramètres. La navigation dans les shorts a été révisée aussi. Les miniatures dans le lecteur sont plus visibles. Le codec YUV a été changé vers le BGR24. Le bitrate est plus adapté aux codecs.
 
 La version 1.1 corrige définitivement les problèmes liés au codec RM, tout en ajoutant le codec VP8. On peut également activer le mode 4/3 forcé pour rendre compatible avec d'anciens lecteurs qui ne supportent pas le 16:9. Les shorts ont été corrigés, maintenant, la miniature est visible verticalement. ImageTool, programmé par mes soins, a été droppé pour générer les miniatures via FFMPEG lui-même. Plus de temps d'attente interminable à chaque démarrage du serveur, grâce à un feed généré. Le débogueur a été révisé, et les valeurs des codecs + affichage sont plus propres. Toutes les vidéos sont désormais limitées à 3 heures de durée, et 2Go via FFMPEG lui-même, en plus d'une vérification côté serveur. La durée de la vidéo est ajoutée entre crochets dans le titre de la vidéo. Les émojis ont été mis à jour. Et bien d'autres choses encore...
+
+La version 1.2 est disponible en français et en anglais. Elle ajoute deux codecs, et corrige des bugs assez gênants liés au fonctionnement du serveur, ou à des petits défauts dans l'interface Web. Une icône a été ajoutée au programme.
 
 Une page de débug est disponible en naviguant sur http://serveur/debug.cgi.
 
