@@ -82,9 +82,9 @@ Trois nouvelles tailles de lecteurs intégrés dans les pages Web ont été ajou
 
 En pratique, la configuration minimale conseillée pour la lecture dans le navigateur est la suivante:
 * Ecran Super VGA en 800x600 pixels et 256 couleurs
-* Microsoft Windows 3.11, Microsoft Windows 95
+* Microsoft Windows 95
 * Microsoft Internet Explorer 2.0 ou plus
-* Windows Media Player 6.4 ou ActiveMovie
+* Windows Media Player 6.4, Video for Windows, ou ActiveMovie
 * Flash Player 7
 * 64Mo de RAM
 * 4Mo de VRAM
@@ -92,9 +92,9 @@ En pratique, la configuration minimale conseillée pour la lecture dans le navig
 * Processeur Intel Pentium ou équivalents
 
 Il est possible de naviguer sur le site avec Internet Explorer 1.0 mais l'intégration OLE n'est pas disponible, donc le lecteur n'apparaîtra à priori pas dans la page Web.
-Naviguer avec NCSA Mosaic est possible, mais il n'y a pas d'intégration non plus. En revanche, les Application Helpers vous permettront de lire le flux dans un lecteur externe.
-J'ai déjà eu des feedbacks sur le fait que Flash Player 7 fonctionne, et qu'on peut lire aussi des vidéos de façon intégrée sous Windows 3.11, via Real Player.
-Pareil pour le projet Arachne, il semble que son usage est possible, et que la lecture soit disponible sur un lecteur MS-DOS externe, mais je n'ai eu qu'un seul feedback là-dessus.
+Naviguer avec NCSA Mosaic est également possible, mais il n'y a pas d'intégration non plus. En revanche, les Application Helpers vous permettront de lire le flux dans un lecteur externe.
+J'ai déjà eu des feedbacks sur le fait que Flash Player 7 fonctionne, et qu'on peut lire aussi des vidéos de façon intégrée sous Windows 3.11, via l'intégration Real Player. Il faudra donc installer Real Player 5.0 sur votre système.
+Pareil pour le projet Arachne, il semble que son usage soit possible, et que la lecture est disponible sur un lecteur MS-DOS externe, mais je n'ai eu qu'un seul feedback là-dessus.
 Lire sous de vieilles versions de MacOS est faisable. Pareil sous BeOS, OS/2 Warp, et les distributions Linux. Cela est faisable également, selon des témoignages et mes propres expériences.
 Android et les consoles connectées sont compatibles, cela dit, il faut activer une configuration spéciale (le lecteur HTML5 alternatif, et le MP4 Legacy).
 
