@@ -3,6 +3,7 @@ Imports System.Drawing
 Imports System.IO
 Imports System.Net
 Imports System.Net.Mime.MediaTypeNames
+Imports System.Net.NetworkInformation
 Imports System.Net.Sockets
 Imports System.Runtime.ExceptionServices
 Imports System.Runtime.InteropServices
@@ -4066,12 +4067,14 @@ Module Program
 
                                 'Dim poster_url As String = "nopic.jpg"
                                 Dim num_loops As String = "1"
+                                Dim pic_load As String = "picload.gif"
 
                                 If vt = RequestVideoType.ShortVideo Then
                                     num_loops = "INFINITE"
+                                    pic_load = "picldsh.gif"
                                 End If
 
-                                patternpage.AppendLine("<IMG DYNSRC=""" & GetHost() & "v/" & output_filename & """ SRC=""" & used_thumb & """ ALT=""Lecteur multimédia"" WIDTH=""" & player_width.ToString & player_prop & """ HEIGHT=""" & player_height.ToString & player_prop & """ START=""FILEOPEN"" LOOP=""" & num_loops & """ CONTROLS />")
+                                patternpage.AppendLine("<IMG DYNSRC=""" & GetHost() & "v/" & output_filename & """ SRC=""" & pic_load & """ ALT=""Lecteur multimédia"" WIDTH=""" & player_width.ToString & player_prop & """ HEIGHT=""" & player_height.ToString & player_prop & """ START=""FILEOPEN"" LOOP=""" & num_loops & """ CONTROLS STYLE=""border-radius: 4px;"" />")
                                 patternpage.AppendLine()
                             Case "ole_mplayer"
                                 'Intégration de l'objet OLE 16-bits/32-bits MPlayer
@@ -4290,7 +4293,7 @@ Module Program
                                         End If
 
                                         If total_comments > 0 Then
-                                            patternpage.AppendLine("   <A HREF=""/com.cgi?v=" & last_view & "&type=short"" TARGET=""_blank""><IMG SRC=""s_ena_ms.gif"" ALT=""Comments Disabled"" BORDER=0 /></A><BR><BR>")
+                                            patternpage.AppendLine("   <A HREF=""/com.cgi?v=" & last_view & "&type=short"" TARGET=""_blank""><IMG SRC=""s_ena_ms.gif"" ALT=""Read comments"" BORDER=0 /></A><BR><BR>")
                                         Else
                                             patternpage.AppendLine("   <IMG SRC=""s_dis_ms.gif"" ALT=""Comments Disabled"" /><BR><BR>")
                                         End If
@@ -5494,7 +5497,7 @@ Module Program
             patternpage.AppendLine("	 <TD ALIGN=RIGHT WIDTH=380 HEIGHT=40>Nombre d'images par seconde&nbsp;:&nbsp;</TD>")
             patternpage.AppendLine("	 <TD WIDTH=* HEIGHT=40>")
             patternpage.AppendLine("	  <SELECT NAME=""framerate"" WIDTH=300>")
-            patternpage.AppendLine("	   <OPTION VALUE=""auto""" & selected_framerate10 & ">Automatique [Par défaut]</OPTION>")
+            patternpage.AppendLine("	   <OPTION VALUE=""auto""" & selected_framerateauto & ">Automatique [Par défaut]</OPTION>")
             patternpage.AppendLine("	   <OPTION VALUE=""10""" & selected_framerate10 & ">10 images</OPTION>")
             patternpage.AppendLine("	   <OPTION VALUE=""12""" & selected_framerate12 & ">12 images</OPTION>")
             patternpage.AppendLine("	   <OPTION VALUE=""15""" & selected_framerate15 & ">15 images</OPTION>")
@@ -6458,7 +6461,7 @@ Module Program
                     patternpage.AppendLine("  </TD>")
                     patternpage.AppendLine(" </TR>")
                     patternpage.AppendLine(" <TR>")
-                    patternpage.Append("  <TD COLSPAN=3><CENTER><H2 CLASS=""black_label""><B>Sections de la chaîne :</B></H1><BR>")
+                    patternpage.Append("  <TD COLSPAN=3><CENTER><H2 CLASS=""black_label""><B>Sections de la chaîne :</B></H2><BR>")
 
                     Select Case vid_section
                         Case "shorts"
@@ -6847,7 +6850,7 @@ Module Program
                 patternpage.AppendLine("  </TD>")
                 patternpage.AppendLine(" </TR>")
                 patternpage.AppendLine(" <TR>")
-                patternpage.Append("  <TD COLSPAN=3><CENTER><H2 CLASS=""black_label""><B>Sections de la chaîne :</B></H1>")
+                patternpage.Append("  <TD COLSPAN=3><CENTER><H2 CLASS=""black_label""><B>Sections de la chaîne :</B></H2>")
 
                 Select Case vid_section
                     Case "videos"
@@ -7343,7 +7346,7 @@ Module Program
             WriteLog("Page des informations sur le logiciel envoyée.", , client)
 
             patternpage.AppendLine("<BR><CENTER><H1 CLASS=""black_label"" STYLE=""width: 780px;"">Documentation de RetroYT</H1></CENTER>")
-            patternpage.AppendLine("<BR><BR><CENTER><DIV STYLE=""display: block; width: 780px; margin-left: auto; margin-right: auto; text-align: left; text-align: justify;""><B>RetroYT</B> est un proxy multimédia pour YouTube développé en Visual Basic .NET 2022 par Monokeros. La version actuelle, la version finale 1.2, a été produite le 22 décembre 2026. Ce projet est distribué gratuitement (sous la licence «&nbsp;freeware&nbsp;»), sans aucune garantie explicite ou implicite. L'auteur ne pourra être tenu responsable des éventuels dommages matériels, logiciels, pertes de données, ou dysfonctionnements résultant de son utilisation, y compris dans le cadre d'un usage normal.<BR>")
+            patternpage.AppendLine("<BR><BR><CENTER><DIV STYLE=""display: block; width: 780px; margin-left: auto; margin-right: auto; text-align: left; text-align: justify;""><B>RetroYT</B> est un proxy multimédia pour YouTube développé en Visual Basic .NET 2022 par Monokeros. La version actuelle, la version finale 1.2, a été produite le 24 décembre 2026. Ce projet est distribué gratuitement (sous la licence «&nbsp;freeware&nbsp;»), sans aucune garantie explicite ou implicite. L'auteur ne pourra être tenu responsable des éventuels dommages matériels, logiciels, pertes de données, ou dysfonctionnements résultant de son utilisation, y compris dans le cadre d'un usage normal.<BR>")
             patternpage.AppendLine("Le projet vise principalement à restaurer la compatibilité de YouTube avec des systèmes d'exploitation, navigateurs web et lecteurs multimédia anciens ou obsolètes, comme Windows 95 et Internet Explorer, à travers le relais de connexions, le formatage vers un code HTML ancien, et l'intégration de formats vidéo historiques, lisibles par les navigateurs de toute époque. Aussi, le temps de chargement entre les pages peut être assez long. Puisque ce projet fait usage de yt-dlp, les temps d'attente sont allongés pour les recherches YouTube effectuées avec des clients non-officiels (exploitant l'application YT-DLP). De plus, l'obtention du contenu et sa conversion peuvent également prendre du temps.")
             patternpage.AppendLine("<BR><BR><BR>")
 
@@ -7471,7 +7474,7 @@ Module Program
             patternpage.AppendLine(" <LI>Windows 95 OSR 2.0, Internet Explorer 3.0, ActiveMovie et Media Player, 128Mo de RAM ;</LI>")
             patternpage.AppendLine(" <LI>Windows 3.11, Internet Explorer 4.01, Real Player 5.0, 64Mo de RAM ;</LI>")
             patternpage.AppendLine(" <LI>Windows NT 3.51, Internet Explorer 4.01, Real Player 5.0, 64Mo de RAM ;</LI>")
-            patternpage.AppendLine(" <LI>MacOS X 7.5.3, NetScape 1.1 et Internet Explorer 4.01, Apple QuickTime 3, 512Mo de RAM ;</LI>")
+            patternpage.AppendLine(" <LI>MacOS 7.5.3, NetScape 1.1 et Internet Explorer 4.01, Apple QuickTime 3, 512Mo de RAM ;</LI>")
             patternpage.AppendLine(" <LI>Linux CentOS 6.10, SeaMonkey 2.49.7, Totem et GStreamer, 2Go de RAM ;</LI>")
             patternpage.AppendLine(" <LI>Windows 11, Opera 141.0, Intégration vidéo HTML5 avec 16Go de RAM, 2,8GHz de processeur (i5), et 6Go de mémoire vidéo.</LI>")
             patternpage.AppendLine("</UL><BR>")
@@ -7699,7 +7702,7 @@ Module Program
             Dim resBuffer(8191) As Byte
             Dim resread As Integer = 0
 
-            If arg.EndsWith(".gif") And arg.Length <= 12 And arg.Length > 4 Then
+            If arg.EndsWith(".gif") And arg.Length < 20 And arg.Length > 4 Then
 
                 'Fichier introuvable
                 If Not IO.File.Exists(CurDir() & "\emojis\" & arg) Then
@@ -8032,7 +8035,7 @@ Module Program
                         patternpage.AppendLine(InitValues("Accueil", , wanted_skin, , used_player))
 
                         If Not display_trends Then
-                            patternpage.AppendLine(" <P ALIGN=CENTER><BR><B>Pour commencer, veuillez entrer un mot-clef à rechercher dans la zone ci-dessus.<BR><BR>Cliquez <A HREF=""/about.htm"">ici</A> pour plus d'informations. Cliquez <A HREF=""/about.htm"">ici</A> pour accéder aux paramètres.</B></P><DIV CLASS=""bodysep"" STYLE=""height: 500px;""></DIV>")
+                            patternpage.AppendLine(" <P ALIGN=CENTER><BR><B>Pour commencer, veuillez entrer un mot-clef à rechercher dans la zone ci-dessus.<BR><BR>Cliquez <A HREF=""/about.htm"">ici</A> pour plus d'informations. Cliquez <A HREF=""/config.cgi"">ici</A> pour accéder aux paramètres.</B></P><DIV CLASS=""bodysep"" STYLE=""height: 500px;""></DIV>")
                             patternpage.AppendLine()
                             patternpage.AppendLine("<BR><BR>" & footer)
 
@@ -8275,7 +8278,7 @@ Module Program
                                 client.Close()
                             End If
                         End If
-                    Case "yt_logo2.gif", "yt_logo.gif", "yt_modrn.gif", "yt_dark.gif", "yt_rose.gif", "yt_aqua.gif", "yt_mono.gif", "yt_mint.gif", "yt_gold.gif", "cosmic.gif", "playbtn.gif", "th_up.gif", "th_down.gif", "playhead.gif", "s_ena_up.gif", "s_dis_up.gif", "s_ena_dw.gif", "s_dis_dw.gif", "s_dis_ms.gif", "s_ena_ms.gif", "s_stream.gif", "blank.gif"
+                    Case "yt_logo2.gif", "yt_logo.gif", "yt_modrn.gif", "yt_dark.gif", "yt_rose.gif", "yt_aqua.gif", "yt_mono.gif", "yt_mint.gif", "yt_gold.gif", "cosmic.gif", "playbtn.gif", "th_up.gif", "th_down.gif", "playhead.gif", "s_ena_up.gif", "s_dis_up.gif", "s_ena_dw.gif", "s_dis_dw.gif", "s_dis_ms.gif", "s_ena_ms.gif", "s_stream.gif", "blank.gif", "picload.gif", "picldsh.gif"
                         'Les logos RetroYT, qui font penser à ceux de YouTube, sont mis au format GIF pour garantir une compatibilité maximale avec les navigateurs anciens.
                         'Aussi cosmic.gif.
 
@@ -8968,7 +8971,7 @@ Module Program
                         'Easter egg de la clef qui pend
                         Dim teapot_page As String = "<TITLE>RetroYT - Hanging key</TITLE><BR><BR><CENTER><FONT FACE=TAHOMA><H1>Does it hang or does it lie? — It hangs.</H1></FONT><BR><IMG SRC=""key.jpg"" ALT=""The key that does not lie"" /></CENTER>" & vbCrLf
 
-                        sent_res = "HTTP/" & http_ver & " 220 OK" & vbCrLf
+                        sent_res = "HTTP/" & http_ver & " 200 OK" & vbCrLf
                         sent_res &= "Content-Type: text/html" & vbCrLf
                         sent_res &= "Connection: close" & vbCrLf
                         sent_res &= "Content-Length: " & iso.GetBytes(teapot_page).Length.ToString & vbCrLf & vbCrLf & teapot_page
