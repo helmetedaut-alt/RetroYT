@@ -87,7 +87,7 @@ En pratique, la configuration minimale conseillée pour la lecture dans le navig
 * Windows Media Player 6.4, Video for Windows, ou ActiveMovie
 * Flash Player 7
 * 64Mo de RAM
-* 4Mo de VRAM
+* 4Mo de VRAM en mode Super VGA / VESA
 * Quelques centaines de Mo d'espace disque, j'imagine?
 * Processeur Intel Pentium ou équivalents
 
