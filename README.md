@@ -42,6 +42,7 @@ On peut utiliser les technologies suivantes pour intégrer les vidéos:
 * Lecteur Media Player for Windows (OLE 16/32-bits, peut marcher sous Windows 3.11)
 * Lecteur Windows Media 6.4 (via ActiveX)
 * Lecteur Windows Media 7.0 et plus (via ActiveX)
+* Technologie ActiveMovie (ActiveX), très fonctionnel sous Windows NT et 95
 * Lecteur Apple QuickTime (via ActiveX)
 * Lecteur Apple QuickTime (via embarcation multimédia) (Compatible MacOS)
 * Lecteur VLC (via ActiveX)
@@ -93,9 +94,9 @@ En pratique, la configuration minimale conseillée pour la lecture dans le navig
 
 Il est possible de naviguer sur le site avec Internet Explorer 1.0 mais l'intégration OLE n'est pas disponible, donc le lecteur n'apparaîtra à priori pas dans la page Web.
 Naviguer avec NCSA Mosaic est également possible, mais il n'y a pas d'intégration non plus. En revanche, les Application Helpers vous permettront de lire le flux dans un lecteur externe.
-J'ai déjà eu des feedbacks sur le fait que Flash Player 7 fonctionne, et qu'on peut lire aussi des vidéos de façon intégrée sous Windows 3.11, via l'intégration Real Player. Il faudra donc installer Real Player 5.0 sur votre système.
+J'ai déjà eu des feedbacks sur le fait que Flash Player 7 fonctionne pour l'intégration, et qu'on peut lire aussi des vidéos de façon intégrée sous Windows 3.11, via l'intégration Real Player. Il faudra donc installer Real Player 5.0 sur votre système.
 Pareil pour le projet Arachne, il semble que son usage soit possible, et que la lecture est disponible sur un lecteur MS-DOS externe, mais je n'ai eu qu'un seul feedback là-dessus.
-Lire sous de vieilles versions de MacOS est faisable. Pareil sous BeOS, OS/2 Warp, et les distributions Linux. Cela est faisable également, selon des témoignages et mes propres expériences.
+Lire sous de vieilles versions de MacOS est faisable. Plusieurs codecs compatibles avec les anciennes versions de MacOS sont disponibles. Pareil sous BeOS, OS/2 Warp, les distributions Linux et les versions modernes de MacOS. Cela est faisable également, selon des témoignages et mes propres expériences.
 Android et les consoles connectées sont compatibles, cela dit, il faut activer une configuration spéciale (le lecteur HTML5 alternatif, et le MP4 Legacy).
 
 La version 3.x ajoute à nouveau des fonctions de streaming direct via VLC, par exemple (http://serveur/stream?v=identifiant) pour lire depuis VLC sans interface Web. Il existe aussi une fonction de recherche immédiate, avec lecture de la première vidéo trouvée (http://serveur/lucky?q=motclef). Cela permet de lire une vidéo YouTube depuis un lecteur VLC sans connaître l'identifiant, ni faire usage de portail Web, mais en choisissant une vidéo avec un mot-clef précis.
@@ -112,7 +113,7 @@ Après moult révisions, la finale 1.0 R3 est sortie le 1er décembre 2026. Elle
 
 La version 1.1 corrige définitivement les problèmes liés au codec RM, tout en ajoutant le codec VP8. On peut également activer le mode 4/3 forcé pour rendre compatible avec d'anciens lecteurs qui ne supportent pas le 16:9. Les shorts ont été corrigés, maintenant, la miniature est visible verticalement. ImageTool, programmé par mes soins, a été droppé pour générer les miniatures via FFMPEG lui-même. Plus de temps d'attente interminable à chaque démarrage du serveur, grâce à un feed généré. Le débogueur a été révisé, et les valeurs des codecs + affichage sont plus propres. Toutes les vidéos sont désormais limitées à 3 heures de durée, et 2Go via FFMPEG lui-même, en plus d'une vérification côté serveur. La durée de la vidéo est ajoutée entre crochets dans le titre de la vidéo. Les émojis ont été mis à jour. Et bien d'autres choses encore...
 
-La version 1.2 est disponible en français et en anglais. Elle ajoute deux codecs, et corrige des bugs assez gênants liés au fonctionnement du serveur, ou à des petits défauts dans l'interface Web. Une icône a été ajoutée au programme.
+La version 1.2 est disponible en français et en anglais. Elle ajoute deux codecs, et corrige des bugs assez gênants liés au fonctionnement du serveur, ou à des petits défauts dans l'interface Web. Une icône a été ajoutée au programme. La 1.3 continue cette lignée en corrigeant d'importants bugs.
 
 Une page de débug est disponible en naviguant sur http://serveur/debug.cgi.
 
